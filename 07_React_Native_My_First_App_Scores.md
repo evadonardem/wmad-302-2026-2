@@ -4,7 +4,7 @@
 - Due: 2026-10-31 (late penalty prorated daily: 12.5%/7 days, max 62.5%)
 - Verified via docker compose (Expo web, localhost:8081) + headless Playwright
   harness (all external API traffic mocked with fixtures — zero live calls)
-- Last evaluated: 2026-12-02T09:25:38+08:00
+- Last evaluated: 2026-12-10T16:30:16+08:00
 
 ## Summary
 
@@ -13,7 +13,9 @@
 | 07_React_Native_My_First_App_Agustin_Jecressa | 10 | 10 | 12 | 10 | 8 | 10 | 60 | 0 | 0% | 60.00 | on time |
 | 07_React_Native_My_First_App_Bala_oy_Giero | 10 | 10 | 11 | 10 | 8 | 10 | 59 | 0 | 0% | 59.00 | on time; `#`-prefixed quote chips |
 | 07_React_Native_My_First_App_Balinggan_Arjhey | 10 | 10 | 12 | 10 | 8 | 10 | 60 | 0 | 0% | 60.00 | on time |
+| 07_React_Native_My_First_App_Batil_Charlie | 10 | 8.75 | 11 | 5 | 8 | 10 | 52.75 | 10.85 | 19.38% | 42.53 | late; dummyjson/hardcoded tags (no `?tags=`/`/tags`) |
 | 07_React_Native_My_First_App_Caligtan_Emmanuel | 10 | 5 | 4 | 0 | 5.5 | 6 | 30.5 | 6.62 | 11.82% | 26.89 | late; fatal service import mismatch |
+| 07_React_Native_My_First_App_Canuto_CheChe | 10 | 10 | 12 | 10 | 8 | 10 | 60 | 39.16 | 62.5% | 22.50 | very late (cap) |
 | 07_React_Native_My_First_App_Corton_Jimrey | 10 | 8 | 11 | 9 | 8 | 10 | 56 | 0 | 0% | 56.00 | on time; dropdown instead of filter chips |
 | 07_React_Native_My_First_App_Diaz_Mark | 9 | 3 | 0 | 1 | 2 | 4.5 | 19.5 | 0 | 0% | 19.50 | app returns HTTP 500; root layout overwritten |
 | 07_React_Native_My_First_App_Diwan_Mark_Neil | 10 | 9.25 | 11 | 10 | 8 | 10 | 58.25 | 0 | 0% | 58.25 | on time; hydration warnings; `#` chips |
@@ -21,6 +23,7 @@
 | 07_React_Native_My_First_App_Laoeng_Vera | 10 | 10 | 12 | 10 | 8 | 10 | 60 | 0 | 0% | 60.00 | on time |
 | 07_React_Native_My_First_App_Lindawan_Cristy | 0 | 4 | 0 | 0 | 0.5 | 1.5 | 6 | 0 | 0% | 6.00 | on time; untouched StarterKit |
 | 07_React_Native_My_First_App_Liwanag_Denie | 10 | 10 | 12 | 10 | 8 | 10 | 60 | 0 | 0% | 60.00 | on time |
+| 07_React_Native_My_First_App_Maging_Geovannie | 10 | 8 | 10.75 | 8.5 | 8 | 10 | 55.25 | 0 | 0% | 55.25 | on time; collapsible Categories panel |
 | 07_React_Native_My_First_App_Ngalob_AdrianLee | 10 | 10 | 12 | 10 | 8 | 10 | 60 | 15.74 | 28.11% | 43.13 | late |
 | 07_React_Native_My_First_App_Sapino_Kane | 10 | 10 | 12 | 10 | 8 | 10 | 60 | 0 | 0% | 60.00 | on time |
 | 07_React_Native_My_First_App_Segundo_Kypler_Lloyd | 10 | 10 | 12 | 10 | 8 | 10 | 60 | 0 | 0% | 60.00 | on time |
@@ -70,6 +73,20 @@
 - Late penalty: 0 days → 0% → final 60.00/60
 - Remarks: Complete implementation; no deductions.
 
+### 07_React_Native_My_First_App_Batil_Charlie
+
+- Harness: 40 passed / 10 failed (`artifacts/wmad-302-2026-2-07_React_Native_My_First_App_Submissions/07_React_Native_My_First_App_Batil_Charlie/report.json`)
+- Docker: up ✅, HTTP 200 ✅
+- 1. Hooks & Refs: 10/10 — `quote`/`tags`/`selectedTag` states, `selectTagRef` written on filter and read in the loader, `isDarkMode` state ✅
+- 2. Lifecycle: 8.75/10 — mount effect calls both loaders ✅, filter tags render on mount ✅, no request loop ✅, clean console/page ✅; the fixture quote does not render because the `dummyjson` `/quotes/random` object is parsed as `response.data.quote` while the harness serves an array, so the app shows its local fallback quote (half on `life.quote_on_mount`)
+- 3. Mapping: 11/12 — quote chips map the current `quote.tags` exactly, filter chips come from `getTags()`, conditional colours work, and Next Quote replaces the text (confirmed in `02_after_refresh.png`) ✅; fixture text/author not shown (half on `map.text_author_mapped`)
+- 4. Async: 5/10 — external quote GET captured ✅, axios + try/catch + payload mapping ✅, 500 fallback ✅; `getTags()` returns a hardcoded list (no `/tags` GET, `async.tags_endpoint_called`, `static.tags_endpoint_code`) and tag selection filters local fallback quotes instead of requesting `?tags=` (`async.tags_param_interpolated`, `static.tags_interpolation_code`)
+- 5. Theme: 8/8 — `createTheme` mode mapping, both providers, settings rows, toggle flips computed colours, 375 px responsive ✅
+- 6. Tabs & Favorites: 10/10 — 3 tabs + icons, heart saves and routes to Favorites; screenshots `04_favorites.png` confirm the saved text/author render (harness checked the fixture text, so `favorites.heart_saves`/`list_mapped` were false negatives) ✅
+- Submission commit: `61db763` (2026-11-11T20:25:18+08:00); first `6baa950` (2026-10-27T19:52:15+08:00) — folder was moved by the instructor, so commits were recovered via `--follow`
+- Late penalty: 10.85 days → 19.38% → final 42.53/60
+- Remarks: Design uses `dummyjson` plus a hardcoded tag list, so the required `/tags` fetch and `?tags=` interpolation are missing. The quote parser only accepts the object shape, so the harness array fixture falls back to local quotes. Heart/favorites and refresh genuinely work.
+
 ### 07_React_Native_My_First_App_Caligtan_Emmanuel
 
 - Harness: 31 passed / 19 failed (`artifacts/wmad-302-2026-2-07_React_Native_My_First_App_Submissions/07_React_Native_My_First_App_Caligtan_Emmanuel/report.json`)
@@ -83,6 +100,20 @@
 - Submission commit: `c13f2d5` (2026-11-07T14:48:52+08:00); first same
 - Late penalty: 6.62 days → 11.82% → final 26.89/60
 - Remarks: Fatal service/component export mismatch (`getRandomQuote`/`getTags` vs `fetchRandomQuote`/`fetchTags`) makes the app unusable (`load.no_page_errors_final`). The API choice also does not implement the required `?tags=` query (`async.tags_param_interpolated`, `static.tags_interpolation_code`).
+
+### 07_React_Native_My_First_App_Canuto_CheChe
+
+- Harness: 50 passed / 0 failed (`artifacts/wmad-302-2026-2-07_React_Native_My_First_App_Submissions/07_React_Native_My_First_App_Canuto_CheChe/report.json`)
+- Docker: up ✅, HTTP 200 ✅
+- 1. Hooks & Refs: 10/10 — states + ref write/read + dark-mode state ✅
+- 2. Lifecycle: 10/10 — quote + tags on mount, no loop, clean console/page ✅
+- 3. Mapping: 12/12 — exact chips, filter chips, conditional colour, replacement ✅
+- 4. Async: 10/10 — quote GET, `?tags=`, `/tags`, 500 fallback, axios + try/catch ✅
+- 5. Theme: 8/8 — factory/providers/settings/toggle/responsive ✅
+- 6. Tabs & Favorites: 10/10 — tabs/icons, heart save, routing, list ✅
+- Submission commit: `9991090` (2026-12-09T11:46:31-08:00); first same
+- Late penalty: 39.16 days → 62.5% (cap) → final 22.50/60
+- Remarks: Complete implementation; all 50 harness checks pass. Submission is 39 days late, which reaches the 62.5% maximum deduction.
 
 ### 07_React_Native_My_First_App_Corton_Jimrey
 
@@ -181,6 +212,20 @@
 - Submission commit: `02de1d7` (2026-10-27T18:33:53+08:00); first same
 - Late penalty: 0 days → 0% → final 60.00/60
 - Remarks: Complete implementation; no deductions.
+
+### 07_React_Native_My_First_App_Maging_Geovannie
+
+- Harness: 46 passed / 4 failed (`artifacts/wmad-302-2026-2-07_React_Native_My_First_App_Submissions/07_React_Native_My_First_App_Maging_Geovannie/report.json`)
+- Docker: up ✅, HTTP 200 ✅
+- 1. Hooks & Refs: 10/10 — states + ref write/read + dark-mode state ✅
+- 2. Lifecycle: 8/10 — both loaders run in the mount effect, quote loads on mount, no loop, clean console/page ✅; the tag list is fetched but only rendered inside a collapsed "Categories" panel, so no filter chips exist on mount (`life.tags_on_mount`)
+- 3. Mapping: 10.75/12 — text/author ✅, quote chips exact ✅, refresh replaces the quote ✅; filter options are built from `getTags()` but hidden behind a Categories disclosure (half on `map.filter_chips_from_tags`); conditional chip styling is implemented in code (active/inactive quote chip + filter border) and earns full despite the harness being unable to open the panel (`map.conditional_color`)
+- 4. Async: 8.5/10 — quote GET ✅, `/tags` GET ✅, 500 fallback ✅, axios + try/catch ✅; `getRandomQuote` correctly builds `?tags=<tag>`, but no chip was clickable because the panel starts closed, so `async.tags_param_interpolated` earns half
+- 5. Theme: 8/8 — factory/providers/settings/toggle/responsive ✅
+- 6. Tabs & Favorites: 10/10 — tabs/icons, heart save, routing, list ✅
+- Submission commit: `b00db0c` (2026-10-28T21:31:07+08:00); first same
+- Late penalty: 0 days → 0% → final 55.25/60
+- Remarks: Uses a collapsible Categories panel rather than an always-visible filter-chip row; the tags endpoint and `?tags=` interpolation are otherwise correctly implemented.
 
 ### 07_React_Native_My_First_App_Ngalob_AdrianLee
 
