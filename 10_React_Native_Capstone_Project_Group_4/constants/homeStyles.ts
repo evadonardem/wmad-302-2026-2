@@ -2,11 +2,12 @@
  * Home Screen Styles - Marketplace
  */
 import { StyleSheet } from 'react-native';
+import { AppColors } from '@/constants/theme';
 
-export const styles = StyleSheet.create({
+export const createStyles = (c: AppColors) => StyleSheet.create({
   scrollView: {
     flex: 1,
-    backgroundColor: '#F8F9FA',
+    backgroundColor: c.background,
   },
   scrollContent: {
     paddingBottom: 100, // Space for tab bar
@@ -20,7 +21,7 @@ export const styles = StyleSheet.create({
   loadingText: {
     marginTop: 16,
     fontSize: 16,
-    color: '#5F6368',
+    color: c.textMuted,
   },
   errorContainer: {
     flex: 1,
@@ -30,7 +31,7 @@ export const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 16,
-    color: '#EA4335',
+    color: c.danger,
     textAlign: 'center',
     marginBottom: 16,
   },
@@ -41,7 +42,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 18,
     paddingBottom: 22,
-    backgroundColor: '#F05A28',
+    backgroundColor: c.secondary,
     borderBottomLeftRadius: 28,
     borderBottomRightRadius: 28,
     marginBottom: 16,
@@ -57,12 +58,12 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: c.surface,
     borderRadius: 8,
     paddingHorizontal: 14,
   },
   searchPlaceholder: {
-    color: '#9E9E9E',
+    color: c.textFaint,
     fontSize: 15,
   },
   headerCart: {
@@ -77,15 +78,15 @@ export const styles = StyleSheet.create({
   welcomeGreeting: {
     fontSize: 24,
     fontWeight: '700',
-    color: '#FFFFFF',
+    color: c.onPrimary,
   },
   welcomeSubtitle: {
     fontSize: 14,
-    color: '#FFE2D6',
+    color: c.primarySoft,
     marginTop: 4,
   },
   welcomeAvatar: {
-    backgroundColor: '#1A73E8',
+    backgroundColor: c.primary,
   },
   sectionContainer: {
     paddingHorizontal: 16,
@@ -100,7 +101,7 @@ export const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 20,
     fontWeight: '700',
-    color: '#202124',
+    color: c.text,
   },
   seeAll: {
     paddingVertical: 4,
@@ -108,7 +109,7 @@ export const styles = StyleSheet.create({
   seeAllText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#1A73E8',
+    color: c.primary,
   },
   categoryList: {
     paddingHorizontal: 4,
@@ -118,11 +119,11 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 20,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: c.surface,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: c.border,
     elevation: 1,
-    shadowColor: '#000',
+    shadowColor: c.shadow,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.05,
     shadowRadius: 2,
@@ -130,7 +131,7 @@ export const styles = StyleSheet.create({
   categoryChipText: {
     fontSize: 13,
     fontWeight: '500',
-    color: '#1A73E8',
+    color: c.primary,
   },
   productCard: {
     marginBottom: 12,
@@ -138,12 +139,12 @@ export const styles = StyleSheet.create({
   card: {
     borderRadius: 12,
     overflow: 'hidden',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: c.surface,
   },
   imageContainer: {
     position: 'relative',
     height: 160,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: c.surfaceAlt,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -167,13 +168,13 @@ export const styles = StyleSheet.create({
     borderRadius: 12,
   },
   easy: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: c.successSoft,
   },
   medium: {
-    backgroundColor: '#FFF3E0',
+    backgroundColor: c.warningSoft,
   },
   hard: {
-    backgroundColor: '#FDEDED',
+    backgroundColor: c.dangerSoft,
   },
   cardContent: {
     padding: 12,
@@ -181,18 +182,18 @@ export const styles = StyleSheet.create({
   recipeTitle: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#3E2723',
+    color: c.text,
     marginBottom: 8,
   },
   productTitle: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#202124',
+    color: c.text,
     marginBottom: 8,
   },
   productCategory: {
     fontSize: 12,
-    color: '#1A73E8',
+    color: c.primary,
     fontWeight: '500',
     marginBottom: 4,
     textTransform: 'capitalize',
@@ -204,7 +205,7 @@ export const styles = StyleSheet.create({
   },
   metaText: {
     fontSize: 12,
-    color: '#8D6E63',
+    color: c.textMuted,
     fontWeight: '500',
   },
   cuisineRow: {
@@ -214,10 +215,10 @@ export const styles = StyleSheet.create({
     marginBottom: 8,
   },
   cuisineChip: {
-    backgroundColor: '#FFF3E0',
+    backgroundColor: c.warningSoft,
   },
   mealChip: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: c.successSoft,
   },
   ratingRow: {
     flexDirection: 'row',
@@ -225,7 +226,7 @@ export const styles = StyleSheet.create({
   },
   ratingText: {
     fontSize: 13,
-    color: '#5F6368',
+    color: c.textMuted,
     fontWeight: '500',
   },
   priceRow: {
@@ -237,11 +238,11 @@ export const styles = StyleSheet.create({
   currentPrice: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#1A73E8',
+    color: c.primary,
   },
   originalPrice: {
     fontSize: 14,
-    color: '#9E9E9E',
+    color: c.textFaint,
     textDecorationLine: 'line-through',
   },
   discountBadge: {
@@ -249,7 +250,7 @@ export const styles = StyleSheet.create({
     top: 8,
     left: 8,
     zIndex: 1,
-    backgroundColor: '#1A73E8',
+    backgroundColor: c.primary,
   },
   cardSeparator: {
     height: 8,
@@ -260,6 +261,6 @@ export const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 16,
-    color: '#5F6368',
+    color: c.textMuted,
   },
 });

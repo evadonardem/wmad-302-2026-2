@@ -13,6 +13,8 @@ export interface AuthUser {
   image: string;
   token: string;
   refreshToken: string;
+  /** true for accounts created in this app (DummyJSON cannot store new users) */
+  isLocal?: boolean;
 }
 
 export interface LoginCredentials {

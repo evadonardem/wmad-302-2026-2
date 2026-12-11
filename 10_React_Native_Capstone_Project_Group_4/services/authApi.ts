@@ -10,6 +10,15 @@ import { LoginCredentials, RegisterData, AuthUser, RefreshTokenResponse } from '
 
 const API_BASE_URL = 'https://dummyjson.com/auth';
 const AUTH_STORAGE_KEY = 'auth_user';
+const LOCAL_ACCOUNTS_KEY = 'local_accounts';
+// DummyJSON user ids stop at ~208, so local accounts start far above that
+const LOCAL_ID_START = 1_000_000;
+
+// Demo-only storage: a real app would never keep a plain-text password on the device
+interface LocalAccount {
+  password: string;
+  user: Omit<AuthUser, 'token' | 'refreshToken'>;
+}
 
 class AuthApiService {
   private client: AxiosInstance;
@@ -101,13 +110,35 @@ class AuthApiService {
    * POST /auth/login
    */
   async login(credentials: LoginCredentials): Promise<AuthUser> {
-    const response = await this.client.post<AuthUser>('/login', {
-      username: credentials.username,
-      password: credentials.password,
-      expiresInMins: credentials.expiresInMins || 60,
-    });
-    await this.setTokens(response.data);
-    return response.data;
+    // Accounts created with Sign Up live on this device (DummyJSON can't store new users)
+    const who = credentials.username.trim().toLowerCase();
+    const local = (await this.getLocalAccounts()).find(
+      (a) => a.user.username.toLowerCase() === who || a.user.email.toLowerCase() === who
+    );
+    if (local) {
+      if (local.password !== credentials.password) throw new Error('Invalid credentials');
+      const session = this.makeLocalSession(local);
+      await this.setTokens(session);
+      return session;
+    }
+
+    try {
+      const response = await this.client.post<AuthUser>('/login', {
+        username: credentials.username,
+        password: credentials.password,
+        expiresInMins: credentials.expiresInMins || 60,
+      });
+      await this.setTokens(response.data);
+      return response.data;
+    } catch (error: unknown) {
+      // Show the server's own message (e.g. "Invalid credentials") instead of
+      // axios' generic "Request failed with status code 400"
+      if (axios.isAxiosError(error)) {
+        const serverMessage = (error.response?.data as { message?: string } | undefined)?.message;
+        if (serverMessage) throw new Error(serverMessage);
+      }
+      throw error;
+    }
   }
 
   /**
@@ -116,25 +147,63 @@ class AuthApiService {
    * Register and then sign in so the new account receives valid auth tokens.
    */
   async register(data: RegisterData): Promise<AuthUser> {
-    try {
-      await this.client.post('/register', data);
-    } catch (error: unknown) {
-      if (!axios.isAxiosError(error) || error.response?.status !== 404) {
-        throw error;
-      }
+    // DummyJSON has no working register endpoint and never saves new users, so
+    // logging in with a "new" username always fails with 400. Create the account
+    // on this device instead and sign the user straight in.
+    const username = data.username.trim();
+    const email = data.email.trim();
+    const accounts = await this.getLocalAccounts();
 
-      // DummyJSON public deployments may expose user creation instead of /auth/register.
-      await axios.post('https://dummyjson.com/users/add', data, {
-        timeout: 10000,
-        headers: { 'Content-Type': 'application/json' },
-      });
+    if (accounts.some((a) => a.user.username.toLowerCase() === username.toLowerCase())) {
+      throw new Error('That username is already taken');
+    }
+    if (accounts.some((a) => a.user.email.toLowerCase() === email.toLowerCase())) {
+      throw new Error('An account with that email already exists');
     }
 
-    return this.login({
-      username: data.username,
+    const nextId = Math.max(LOCAL_ID_START, ...accounts.map((a) => a.user.id)) + 1;
+    const account: LocalAccount = {
       password: data.password,
-      expiresInMins: 60,
-    });
+      user: {
+        id: nextId,
+        username,
+        email,
+        firstName: data.firstName.trim(),
+        lastName: data.lastName.trim(),
+        gender: data.gender ?? 'male',
+        image: data.image || `https://dummyjson.com/icon/${encodeURIComponent(username)}/128`,
+        isLocal: true,
+      },
+    };
+
+    await this.saveLocalAccounts([...accounts, account]);
+    const session = this.makeLocalSession(account);
+    await this.setTokens(session);
+    return session;
+  }
+
+  private async getLocalAccounts(): Promise<LocalAccount[]> {
+    try {
+      const raw = await AsyncStorage.getItem(LOCAL_ACCOUNTS_KEY);
+      const parsed: unknown = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? (parsed as LocalAccount[]) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  private async saveLocalAccounts(accounts: LocalAccount[]): Promise<void> {
+    await AsyncStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(accounts));
+  }
+
+  private makeLocalSession(account: LocalAccount): AuthUser {
+    const { id } = account.user;
+    return {
+      ...account.user,
+      isLocal: true,
+      token: `local-${id}-${Date.now()}`,
+      refreshToken: `local-refresh-${id}`,
+    };
   }
 
   /**
@@ -142,6 +211,8 @@ class AuthApiService {
    * GET /auth/me
    */
   async getMe(): Promise<AuthUser> {
+    const stored = await this.getStoredUser();
+    if (stored?.isLocal) return stored;
     const response = await this.client.get<AuthUser>('/me');
     return response.data;
   }
@@ -150,6 +221,13 @@ class AuthApiService {
     userId: number,
     updates: Pick<AuthUser, 'firstName' | 'lastName' | 'email'>
   ): Promise<Pick<AuthUser, 'firstName' | 'lastName' | 'email'>> {
+    if (userId >= LOCAL_ID_START) {
+      const accounts = await this.getLocalAccounts();
+      await this.saveLocalAccounts(
+        accounts.map((a) => (a.user.id === userId ? { ...a, user: { ...a.user, ...updates } } : a))
+      );
+      return updates;
+    }
     const response = await axios.put<Pick<AuthUser, 'firstName' | 'lastName' | 'email'>>(
       `https://dummyjson.com/users/${userId}`,
       updates,
@@ -163,6 +241,22 @@ class AuthApiService {
    * POST /auth/refresh
    */
   async refreshAccessToken(): Promise<RefreshTokenResponse> {
+    const stored = await this.getStoredUser();
+    if (stored?.isLocal) {
+      // Local sessions don't expire
+      return {
+        id: stored.id,
+        username: stored.username,
+        email: stored.email,
+        firstName: stored.firstName,
+        lastName: stored.lastName,
+        gender: stored.gender,
+        image: stored.image,
+        accessToken: stored.token,
+        refreshToken: stored.refreshToken,
+      };
+    }
+
     // Prevent multiple simultaneous refresh calls
     if (this.refreshTokenPromise) {
       return this.refreshTokenPromise;

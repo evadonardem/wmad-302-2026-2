@@ -3,26 +3,21 @@
  * Students implement: Product grid, categories, flash deals, recommendations
  * APIs: https://dummyjson.com/docs/products
  */
-import React, { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  FlatList,
-  TouchableOpacity,
-  Image,
-  ActivityIndicator,
-  RefreshControl,
-} from 'react-native';
+import React, { useState, useEffect, useMemo } from 'react';
+import { View, ScrollView, FlatList, TouchableOpacity, Image, ActivityIndicator, RefreshControl } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuth } from '@/context/AuthContext';
-import { Card, Title, Button, Badge } from 'react-native-paper';
+import { Card, Title, Button, Badge, Text } from 'react-native-paper';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { productApi } from '@/services/productApi';
 import { Product } from '@/types/product';
-import { styles } from './homeStyles';
+import { createStyles } from '@/constants/homeStyles';
+import { useColors } from '@/context/ThemeContext';
+import { AuroraHeader, ThemeToggle } from '@/components/AuroraKit';
 
 export default function HomeScreen() {
+  const c = useColors();
+  const styles = useMemo(() => createStyles(c), [c]);
   const router = useRouter();
   const { user } = useAuth();
   const [products, setProducts] = useState<Product[]>([]);
@@ -104,7 +99,7 @@ export default function HomeScreen() {
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#1A73E8" />
+        <ActivityIndicator size="large" color={c.primary} />
         <Text style={styles.loadingText}>Loading products...</Text>
       </View>
     );
@@ -125,27 +120,28 @@ export default function HomeScreen() {
     <ScrollView
       style={styles.scrollView}
       refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#1A73E8']} />
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[c.primary]} />
       }
       contentContainerStyle={styles.scrollContent}
     >
       {/* Shopee-inspired header */}
-      <View style={styles.welcomeContainer}>
+      <AuroraHeader style={styles.welcomeContainer}>
         <View style={styles.searchRow}>
           <TouchableOpacity
             style={styles.searchBar}
             onPress={() => router.push('/(app)/(tabs)/search')}
             activeOpacity={0.8}
           >
-            <MaterialCommunityIcons name="magnify" size={22} color="#E76845" />
+            <MaterialCommunityIcons name="magnify" size={22} color={c.primary} />
             <Text style={styles.searchPlaceholder}>Search products</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.headerCart}
             onPress={() => router.push('/(app)/(tabs)/cart')}
           >
-            <MaterialCommunityIcons name="cart-outline" size={25} color="#FFFFFF" />
+            <MaterialCommunityIcons name="cart-outline" size={25} color={c.onPrimary} />
           </TouchableOpacity>
+          <ThemeToggle />
         </View>
         <View style={styles.welcomeTextContainer}>
           <Text style={styles.welcomeGreeting}>
@@ -153,7 +149,7 @@ export default function HomeScreen() {
           </Text>
           <Text style={styles.welcomeSubtitle}>Fresh finds and great deals</Text>
         </View>
-      </View>
+      </AuroraHeader>
 
       {/* Categories */}
       <View style={styles.sectionContainer}>
@@ -168,7 +164,7 @@ export default function HomeScreen() {
           renderItem={({ item }) => (
             <TouchableOpacity
               style={styles.categoryChip}
-              onPress={() => router.push(`/(app)/(tabs)/categories?category=${item}`)}
+              onPress={() => router.push(`/(app)/(tabs)/search?category=${encodeURIComponent(item)}`)}
             >
               <Text style={styles.categoryChipText}>
                 {item.charAt(0).toUpperCase() + item.slice(1).replace('-', ' ')}
@@ -191,8 +187,9 @@ export default function HomeScreen() {
           </TouchableOpacity>
         </View>
         <FlatList
-          data={products.filter((p) => p.discountPercentage > 20).slice(0, 5)}
+          data={[...products].sort((a, b) => b.discountPercentage - a.discountPercentage).slice(0, 5)}
           renderItem={renderProduct}
+          scrollEnabled={false} // the page's ScrollView does the scrolling
           keyExtractor={(item) => item.id.toString()}
           ItemSeparatorComponent={() => <View style={styles.cardSeparator} />}
         />
@@ -209,6 +206,7 @@ export default function HomeScreen() {
         <FlatList
           data={products.slice(0, 10)}
           renderItem={renderProduct}
+          scrollEnabled={false} // the page's ScrollView does the scrolling
           keyExtractor={(item) => item.id.toString()}
           ItemSeparatorComponent={() => <View style={styles.cardSeparator} />}
           ListEmptyComponent={

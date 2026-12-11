@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, ScrollView, Text, View } from 'react-native';
-import { Button, Card, IconButton, TextInput, Title } from 'react-native-paper';
+import { Alert, ScrollView, View } from 'react-native';
+import { Button, Card, IconButton, TextInput, Title, Text } from 'react-native-paper';
 import { useRouter } from 'expo-router';
 import { useAuth } from '@/context/AuthContext';
 import { accountStorage } from '@/services/accountStorage';
 import { DeliveryAddress } from '@/types/account';
 
+import { useColors } from '@/context/ThemeContext';
 const emptyAddress = { name: '', street: '', city: '', postalCode: '', country: '' };
 
 export default function AddressesScreen() {
+  const c = useColors();
   const router = useRouter();
   const { user } = useAuth();
   const [addresses, setAddresses] = useState<DeliveryAddress[]>([]);
@@ -55,10 +57,10 @@ export default function AddressesScreen() {
   };
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: '#F8F9FA' }} contentContainerStyle={{ padding: 20 }}>
+    <ScrollView style={{ flex: 1, backgroundColor: c.background }} contentContainerStyle={{ padding: 20 }}>
       <Button icon="arrow-left" onPress={() => router.back()} compact>Back</Button>
       <Title style={{ marginVertical: 16 }}>Delivery Addresses</Title>
-      {error ? <Text style={{ color: '#B3261E', marginBottom: 12 }}>{error}</Text> : null}
+      {error ? <Text style={{ color: c.danger, marginBottom: 12 }}>{error}</Text> : null}
       {loading ? <Text>Loading addresses...</Text> : null}
       {addresses.map((address) => (
         <Card key={address.id} style={{ marginBottom: 12 }}>
@@ -84,7 +86,7 @@ export default function AddressesScreen() {
               label={label}
               value={form[field]}
               onChangeText={(value) => setForm((current) => ({ ...current, [field]: value }))}
-              style={{ marginBottom: 10, backgroundColor: '#FFFFFF' }}
+              style={{ marginBottom: 10, backgroundColor: c.surface }}
             />
           ))}
           <Button mode="contained" onPress={addAddress}>Save Address</Button>

@@ -2,11 +2,12 @@
  * Cart Screen Styles - Marketplace
  */
 import { StyleSheet } from 'react-native';
+import { AppColors } from '@/constants/theme';
 
-export const styles = StyleSheet.create({
+export const createStyles = (c: AppColors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8F9FA',
+    backgroundColor: c.background,
   },
   loadingContainer: {
     flex: 1,
@@ -16,7 +17,7 @@ export const styles = StyleSheet.create({
   loadingText: {
     marginTop: 16,
     fontSize: 16,
-    color: '#5F6368',
+    color: c.textMuted,
   },
   emptyState: {
     flex: 1,
@@ -27,12 +28,12 @@ export const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 22,
     fontWeight: '700',
-    color: '#202124',
+    color: c.text,
     marginTop: 20,
   },
   emptyText: {
     fontSize: 16,
-    color: '#5F6368',
+    color: c.textMuted,
     marginTop: 8,
     textAlign: 'center',
   },
@@ -60,16 +61,16 @@ export const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 20,
     fontWeight: '700',
-    color: '#202124',
+    color: c.text,
   },
   cartItem: {
     flexDirection: 'row',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: c.surface,
     borderRadius: 12,
     padding: 12,
     alignItems: 'center',
     elevation: 1,
-    shadowColor: '#000',
+    shadowColor: c.shadow,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.05,
     shadowRadius: 2,
@@ -79,7 +80,7 @@ export const styles = StyleSheet.create({
     height: 80,
     borderRadius: 8,
     marginRight: 12,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: c.surfaceAlt,
   },
   itemInfo: {
     flex: 1,
@@ -87,7 +88,7 @@ export const styles = StyleSheet.create({
   itemTitle: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#202124',
+    color: c.text,
     marginBottom: 4,
   },
   itemPriceRow: {
@@ -99,11 +100,11 @@ export const styles = StyleSheet.create({
   itemCurrentPrice: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#1A73E8',
+    color: c.primary,
   },
   itemOriginalPrice: {
     fontSize: 13,
-    color: '#9E9E9E',
+    color: c.textFaint,
     textDecorationLine: 'line-through',
   },
   quantityControls: {
@@ -114,7 +115,7 @@ export const styles = StyleSheet.create({
   quantityText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#202124',
+    color: c.text,
     minWidth: 30,
     textAlign: 'center',
   },
@@ -126,13 +127,13 @@ export const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: c.surface,
     borderTopWidth: 1,
-    borderTopColor: '#E8EAED',
+    borderTopColor: c.border,
     padding: 20,
     paddingBottom: 30,
     elevation: 8,
-    shadowColor: '#000',
+    shadowColor: c.shadow,
     shadowOffset: { width: 0, height: -2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
@@ -144,21 +145,21 @@ export const styles = StyleSheet.create({
   },
   summaryLabel: {
     fontSize: 14,
-    color: '#5F6368',
+    color: c.textMuted,
   },
   summaryValue: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#202124',
+    color: c.text,
   },
   discountValue: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#34A853',
+    color: c.success,
   },
   summaryRowDivider: {
     height: 1,
-    backgroundColor: '#E8EAED',
+    backgroundColor: c.border,
     marginVertical: 12,
   },
   summaryRowTotal: {
@@ -169,12 +170,12 @@ export const styles = StyleSheet.create({
   summaryLabelTotal: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#202124',
+    color: c.text,
   },
   summaryValueTotal: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#1A73E8',
+    color: c.primary,
   },
   checkoutButton: {
     borderRadius: 8,
@@ -183,20 +184,20 @@ export const styles = StyleSheet.create({
   guideContainer: {
     margin: 16,
     padding: 16,
-    backgroundColor: '#E8F0FE',
+    backgroundColor: c.primarySoft,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#D0E1F9',
+    borderColor: c.primaryBorder,
   },
   guideTitle: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#1A73E8',
+    color: c.primary,
     marginBottom: 8,
   },
   guideText: {
     fontSize: 13,
-    color: '#3C4043',
+    color: c.text,
     lineHeight: 20,
   },
 });

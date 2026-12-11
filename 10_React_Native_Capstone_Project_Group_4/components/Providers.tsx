@@ -3,16 +3,15 @@
  */
 import { ReactNode } from 'react';
 import { AuthProvider } from '@/context/AuthContext';
-import { PaperProvider } from 'react-native-paper';
-import { theme } from '@/constants/theme';
+import { AppThemeProvider } from '@/context/ThemeContext';
 import { CartProvider } from '@/context/CartContext';
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <PaperProvider theme={theme}>
+    <AppThemeProvider>
       <AuthProvider>
         <CartProvider>{children}</CartProvider>
       </AuthProvider>
-    </PaperProvider>
+    </AppThemeProvider>
   );
 }

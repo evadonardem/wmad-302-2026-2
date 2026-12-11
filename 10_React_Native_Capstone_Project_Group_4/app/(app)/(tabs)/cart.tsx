@@ -1,13 +1,7 @@
-import React from 'react';
-import {
-  View,
-  Text,
-  FlatList,
-  ActivityIndicator,
-  Image,
-} from 'react-native';
+import React, { useMemo } from 'react';
+import { View, FlatList, ActivityIndicator, Image } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Button, Title, IconButton, Dialog, Portal } from 'react-native-paper';
+import { Button, Title, IconButton, Dialog, Portal, Text } from 'react-native-paper';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
@@ -15,9 +9,12 @@ import { accountStorage } from '@/services/accountStorage';
 import { productApi } from '@/services/productApi';
 import { CartItem } from '@/types/product';
 import { OrderRecord } from '@/types/account';
-import { styles } from './cartStyles';
+import { createStyles } from '@/constants/cartStyles';
+import { useColors } from '@/context/ThemeContext';
 
 export default function CartScreen() {
+  const c = useColors();
+  const styles = useMemo(() => createStyles(c), [c]);
   const router = useRouter();
   const { user } = useAuth();
   const { items, isHydrated, error, updateQuantity, removeItem, clearCart } = useCart();
@@ -49,7 +46,8 @@ export default function CartScreen() {
     setCheckoutError(null);
     try {
       const response = await productApi.addCart({
-        userId: user.id,
+        // DummyJSON only accepts its own user ids (1-208); local accounts use id 1 for the mock cart
+        userId: user.isLocal ? 1 : user.id,
         products: items.map((item) => ({
           id: item.productId,
           quantity: item.quantity,
@@ -108,7 +106,7 @@ export default function CartScreen() {
         <IconButton
           icon="delete-outline"
           size={24}
-          iconColor="#EA4335"
+          iconColor={c.danger}
           onPress={() => setItemToRemove(item)}
           accessibilityLabel="Remove item"
         />
@@ -119,7 +117,7 @@ export default function CartScreen() {
   if (!isHydrated) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#1A73E8" />
+        <ActivityIndicator size="large" color={c.primary} />
         <Text style={styles.loadingText}>Loading cart...</Text>
       </View>
     );
@@ -129,7 +127,7 @@ export default function CartScreen() {
     <View style={styles.container}>
       {items.length === 0 ? (
         <View style={styles.emptyState}>
-          <MaterialCommunityIcons name="cart-outline" size={80} color="#DADCE0" />
+          <MaterialCommunityIcons name="cart-outline" size={80} color={c.border} />
           <Text style={styles.emptyTitle}>Your Cart is Empty</Text>
           <Text style={styles.emptyText}>Add some products to get started</Text>
           <Button
@@ -197,7 +195,7 @@ export default function CartScreen() {
                 if (itemToRemove) removeItem(itemToRemove.productId);
                 setItemToRemove(null);
               }}
-              textColor="#B3261E"
+              textColor={c.danger}
             >
               Remove
             </Button>
@@ -227,44 +225,47 @@ export default function CartScreen() {
                   Place your order for ${discountedTotal.toFixed(2)}?
                 </Text>
                 {checkoutError ? (
-                  <Text style={{ color: '#B3261E', marginTop: 12 }}>{checkoutError}</Text>
+                  <Text style={{ color: c.danger, marginTop: 12 }}>{checkoutError}</Text>
                 ) : null}
               </>
             )}
           </Dialog.Content>
           <Dialog.Actions>
-            {checkoutStep === 'success' ? (
-              <>
-                <Button
-                  onPress={() => {
-                    setCheckoutStep(null);
-                    router.push('/(app)/(tabs)/orders');
-                  }}
-                >
-                  View orders
-                </Button>
-                <Button onPress={() => setCheckoutStep(null)}>Done</Button>
-              </>
-            ) : (
-              <>
-                <Button
-                  onPress={() => {
-                    setCheckoutStep(null);
-                    setCheckoutError(null);
-                  }}
-                  disabled={checkingOut}
-                >
-                  Cancel
-                </Button>
-                <Button
-                  onPress={() => void placeOrder()}
-                  loading={checkingOut}
-                  disabled={checkingOut || items.length === 0}
-                >
-                  Place order
-                </Button>
-              </>
-            )}
+            {checkoutStep === 'success'
+              ? [
+                  <Button
+                    key="view-orders"
+                    onPress={() => {
+                      setCheckoutStep(null);
+                      router.push('/(app)/(tabs)/orders');
+                    }}
+                  >
+                    View orders
+                  </Button>,
+                  <Button key="done" onPress={() => setCheckoutStep(null)}>
+                    Done
+                  </Button>,
+                ]
+              : [
+                  <Button
+                    key="cancel"
+                    onPress={() => {
+                      setCheckoutStep(null);
+                      setCheckoutError(null);
+                    }}
+                    disabled={checkingOut}
+                  >
+                    Cancel
+                  </Button>,
+                  <Button
+                    key="place-order"
+                    onPress={() => void placeOrder()}
+                    loading={checkingOut}
+                    disabled={checkingOut || items.length === 0}
+                  >
+                    Place order
+                  </Button>,
+                ]}
           </Dialog.Actions>
         </Dialog>
       </Portal>

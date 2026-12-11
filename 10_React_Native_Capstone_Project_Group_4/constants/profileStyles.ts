@@ -2,11 +2,12 @@
  * Profile Screen Styles - Shared
  */
 import { StyleSheet } from 'react-native';
+import { AppColors } from '@/constants/theme';
 
-export const styles = StyleSheet.create({
+export const createStyles = (c: AppColors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8F9FA',
+    backgroundColor: c.background,
   },
   content: {
     paddingHorizontal: 16,
@@ -20,17 +21,19 @@ export const styles = StyleSheet.create({
   },
   notLoggedIn: {
     fontSize: 16,
-    color: '#5F6368',
+    color: c.textMuted,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 24,
-    paddingVertical: 8,
+    paddingVertical: 22,
+    paddingHorizontal: 18,
+    borderRadius: 24,
   },
   avatar: {
     marginRight: 16,
-    backgroundColor: '#E8F0FE',
+    backgroundColor: c.primarySoft,
   },
   nameContainer: {
     flex: 1,
@@ -38,23 +41,23 @@ export const styles = StyleSheet.create({
   name: {
     fontSize: 24,
     fontWeight: '700',
-    color: '#202124',
+    color: '#FFFFFF',
   },
   username: {
     fontSize: 14,
-    color: '#1A73E8',
+    color: '#D8FFF6',
     fontWeight: '500',
     marginTop: 2,
   },
   email: {
     fontSize: 13,
-    color: '#5F6368',
+    color: 'rgba(255,255,255,0.8)',
     marginTop: 2,
   },
   statsContainer: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    backgroundColor: '#E8F0FE',
+    backgroundColor: c.primarySoft,
     borderRadius: 12,
     paddingVertical: 20,
     marginBottom: 24,
@@ -65,11 +68,11 @@ export const styles = StyleSheet.create({
   statValue: {
     fontSize: 24,
     fontWeight: '700',
-    color: '#1A73E8',
+    color: c.primary,
   },
   statLabel: {
     fontSize: 12,
-    color: '#5F6368',
+    color: c.textMuted,
     marginTop: 4,
   },
   section: {
@@ -89,7 +92,7 @@ export const styles = StyleSheet.create({
   logoutButton: {
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#EA4335',
+    borderColor: c.danger,
     height: 52,
   },
   logoutButtonContent: {
@@ -98,25 +101,25 @@ export const styles = StyleSheet.create({
   logoutButtonText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#EA4335',
+    color: c.danger,
   },
   guideContainer: {
     marginTop: 16,
     padding: 16,
-    backgroundColor: '#E8F0FE',
+    backgroundColor: c.primarySoft,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#D0E1F9',
+    borderColor: c.primaryBorder,
   },
   guideTitle: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#1A73E8',
+    color: c.primary,
     marginBottom: 8,
   },
   guideText: {
     fontSize: 13,
-    color: '#3C4043',
+    color: c.text,
     lineHeight: 20,
   },
   version: {
@@ -125,6 +128,6 @@ export const styles = StyleSheet.create({
   },
   versionText: {
     fontSize: 12,
-    color: '#DADCE0',
+    color: c.border,
   },
 });

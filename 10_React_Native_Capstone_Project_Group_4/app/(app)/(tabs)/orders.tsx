@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
-import { Button, Card, Dialog, Portal, Title } from 'react-native-paper';
+import { ActivityIndicator, ScrollView, View } from 'react-native';
+import { Button, Card, Dialog, Portal, Title, Text } from 'react-native-paper';
 import { useRouter } from 'expo-router';
 import { useAuth } from '@/context/AuthContext';
 import { accountStorage } from '@/services/accountStorage';
 import { OrderRecord } from '@/types/account';
+import { useColors } from '@/context/ThemeContext';
 
 export default function OrdersScreen() {
+  const c = useColors();
   const router = useRouter();
   const { user } = useAuth();
   const [orders, setOrders] = useState<OrderRecord[]>([]);
@@ -54,14 +56,14 @@ export default function OrdersScreen() {
   };
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: '#F8F9FA' }} contentContainerStyle={{ padding: 20 }}>
+    <ScrollView style={{ flex: 1, backgroundColor: c.background }} contentContainerStyle={{ padding: 20 }}>
       <Button icon="arrow-left" onPress={() => router.back()} compact>Back</Button>
       <Title style={{ marginVertical: 16 }}>My Orders</Title>
-      {loading ? <ActivityIndicator size="large" color="#1A73E8" /> : null}
-      {error ? <Text style={{ color: '#B3261E', marginBottom: 12 }}>{error}</Text> : null}
+      {loading ? <ActivityIndicator size="large" color={c.primary} /> : null}
+      {error ? <Text style={{ color: c.danger, marginBottom: 12 }}>{error}</Text> : null}
       {!loading && orders.length === 0 ? (
         <View style={{ alignItems: 'center', paddingVertical: 48 }}>
-          <Text style={{ color: '#5F6368' }}>You have no orders yet.</Text>
+          <Text style={{ color: c.textMuted }}>You have no orders yet.</Text>
           <Button mode="contained" style={{ marginTop: 16 }} onPress={() => router.replace('/(app)/(tabs)/home')}>
             Start Shopping
           </Button>
@@ -70,7 +72,7 @@ export default function OrdersScreen() {
       {orders.map((order) => (
         <Card key={String(order.id)} style={{ marginBottom: 12 }}>
           <Card.Content>
-            <Text style={{ color: '#5F6368', marginBottom: 8 }}>
+            <Text style={{ color: c.textMuted, marginBottom: 8 }}>
               Order #{order.id} · {new Date(order.createdAt).toLocaleDateString()}
             </Text>
             {order.items.map((item, index) => (
@@ -83,7 +85,7 @@ export default function OrdersScreen() {
             </Text>
             <Button
               icon="delete-outline"
-              textColor="#B3261E"
+              textColor={c.danger}
               onPress={() => setOrderToRemove(order)}
               style={{ alignSelf: 'flex-start', marginTop: 8 }}
             >
@@ -113,7 +115,7 @@ export default function OrdersScreen() {
               }}
               loading={deleting}
               disabled={deleting}
-              textColor="#B3261E"
+              textColor={c.danger}
             >
               Remove
             </Button>

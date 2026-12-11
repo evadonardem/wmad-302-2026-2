@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, ScrollView, Text } from 'react-native';
-import { Button, Card, IconButton, TextInput, Title } from 'react-native-paper';
+import { Alert, ScrollView } from 'react-native';
+import { Button, Card, IconButton, TextInput, Title, Text } from 'react-native-paper';
 import { useRouter } from 'expo-router';
 import { useAuth } from '@/context/AuthContext';
 import { accountStorage } from '@/services/accountStorage';
 import { PaymentMethod } from '@/types/account';
+import { useColors } from '@/context/ThemeContext';
 
 export default function PaymentsScreen() {
+  const c = useColors();
   const router = useRouter();
   const { user } = useAuth();
   const [methods, setMethods] = useState<PaymentMethod[]>([]);
@@ -57,13 +59,13 @@ export default function PaymentsScreen() {
   };
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: '#F8F9FA' }} contentContainerStyle={{ padding: 20 }}>
+    <ScrollView style={{ flex: 1, backgroundColor: c.background }} contentContainerStyle={{ padding: 20 }}>
       <Button icon="arrow-left" onPress={() => router.back()} compact>Back</Button>
       <Title style={{ marginVertical: 16 }}>Payment Methods</Title>
-      <Text style={{ color: '#5F6368', marginBottom: 16 }}>
+      <Text style={{ color: c.textMuted, marginBottom: 16 }}>
         Demo only: card numbers are not charged or stored; only the last four digits are saved.
       </Text>
-      {error ? <Text style={{ color: '#B3261E', marginBottom: 12 }}>{error}</Text> : null}
+      {error ? <Text style={{ color: c.danger, marginBottom: 12 }}>{error}</Text> : null}
       {loading ? <Text>Loading payment methods...</Text> : null}
       {methods.map((method) => (
         <Card key={method.id} style={{ marginBottom: 12 }}>
@@ -83,7 +85,7 @@ export default function PaymentsScreen() {
             value={name}
             onChangeText={setName}
             autoCapitalize="words"
-            style={{ marginBottom: 10, backgroundColor: '#FFFFFF' }}
+            style={{ marginBottom: 10, backgroundColor: c.surface }}
           />
           <TextInput
             label="Card number"
@@ -92,7 +94,7 @@ export default function PaymentsScreen() {
             keyboardType="number-pad"
             secureTextEntry
             maxLength={23}
-            style={{ marginBottom: 12, backgroundColor: '#FFFFFF' }}
+            style={{ marginBottom: 12, backgroundColor: c.surface }}
           />
           <Button mode="contained" onPress={addMethod}>Save Payment Method</Button>
         </Card.Content>

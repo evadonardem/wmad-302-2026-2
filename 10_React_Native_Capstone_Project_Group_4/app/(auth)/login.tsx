@@ -2,24 +2,20 @@
  * Login Screen - Complete, working implementation
  * Students can use as reference for building register screen
  */
-import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
-  ActivityIndicator,
-  Alert,
-} from 'react-native';
+import React, { useState, useMemo } from 'react';
+import { View, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform, Alert } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useAuth } from '@/context/AuthContext';
-import { Card, Button, TextInput as PaperTextInput, Divider } from 'react-native-paper';
-import { styles } from './styles';
+import { Card, Button, TextInput as PaperTextInput, Divider, Text } from 'react-native-paper';
+import { createStyles } from '@/constants/authStyles';
+import { useColors } from '@/context/ThemeContext';
+import { AuroraBackdrop, ThemeToggle } from '@/components/AuroraKit';
+import { useAutofillFix } from '@/utils/webAutofillFix';
 
 export default function LoginScreen() {
+  const c = useColors();
+  const styles = useMemo(() => createStyles(c), [c]);
+  useAutofillFix(c.surfaceAlt, c.text);
   const router = useRouter();
   const { login, isLoading, error, clearError } = useAuth();
   const { redirect } = useLocalSearchParams<{ redirect?: string }>();
@@ -66,6 +62,7 @@ export default function LoginScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
     >
+      <AuroraBackdrop />
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         {/* Logo/Brand */}
         <View style={styles.logoContainer}>
@@ -84,11 +81,14 @@ export default function LoginScreen() {
             <PaperTextInput
               label="Username or Email"
               mode="outlined"
+              textColor={c.text}
+              outlineColor={c.border}
+              activeOutlineColor={c.primary}
               value={username}
               onChangeText={setUsername}
               style={styles.input}
               autoCapitalize="none"
-              autoComplete="username"
+              autoComplete={Platform.OS === 'web' ? 'off' : 'username'}
               textContentType="username"
               returnKeyType="next"
               disabled={isLoading}
@@ -98,11 +98,14 @@ export default function LoginScreen() {
             <PaperTextInput
               label="Password"
               mode="outlined"
+              textColor={c.text}
+              outlineColor={c.border}
+              activeOutlineColor={c.primary}
               value={password}
               onChangeText={setPassword}
               style={styles.input}
               secureTextEntry={!showPassword}
-              autoComplete="password"
+              autoComplete={Platform.OS === 'web' ? 'new-password' : 'password'}
               textContentType="password"
               returnKeyType="go"
               onSubmitEditing={handleLogin}
@@ -127,12 +130,10 @@ export default function LoginScreen() {
               style={styles.loginButton}
               disabled={isLoading}
               contentStyle={styles.buttonContent}
+              labelStyle={styles.buttonText}
+              textColor={c.onPrimary}
             >
-              {isLoading ? (
-                <ActivityIndicator color="white" size="small" />
-              ) : (
-                <Text style={styles.buttonText}>Sign In</Text>
-              )}
+              {isLoading ? 'Signing in...' : 'Sign In'}
             </Button>
 
             {/* Demo Login */}
@@ -163,6 +164,9 @@ export default function LoginScreen() {
           </Text>
         </View>
       </ScrollView>
+      <View style={{ position: 'absolute', top: Platform.OS === 'web' ? 16 : 48, right: 16 }}>
+        <ThemeToggle variant="soft" />
+      </View>
     </KeyboardAvoidingView>
   );
 }

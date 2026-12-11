@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { Alert, ScrollView, Text } from 'react-native';
-import { Button, TextInput, Title } from 'react-native-paper';
+import { Alert, ScrollView } from 'react-native';
+import { Button, TextInput, Title, Text } from 'react-native-paper';
 import { useRouter } from 'expo-router';
 import { useAuth } from '@/context/AuthContext';
+import { useColors } from '@/context/ThemeContext';
 
 export default function EditProfileScreen() {
+  const c = useColors();
   const router = useRouter();
   const { user, updateProfile } = useAuth();
   const [firstName, setFirstName] = useState(user?.firstName ?? '');
@@ -32,13 +34,13 @@ export default function EditProfileScreen() {
   };
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: '#F8F9FA' }} contentContainerStyle={{ padding: 20 }}>
+    <ScrollView style={{ flex: 1, backgroundColor: c.background }} contentContainerStyle={{ padding: 20 }}>
       <Button icon="arrow-left" onPress={() => router.back()} compact>Back</Button>
       <Title style={{ marginVertical: 16 }}>Edit Profile</Title>
-      {error ? <Text style={{ color: '#B3261E', marginBottom: 12 }}>{error}</Text> : null}
-      <TextInput label="First name" value={firstName} onChangeText={setFirstName} style={{ marginBottom: 12, backgroundColor: '#FFFFFF' }} />
-      <TextInput label="Last name" value={lastName} onChangeText={setLastName} style={{ marginBottom: 12, backgroundColor: '#FFFFFF' }} />
-      <TextInput label="Email" value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" style={{ marginBottom: 20, backgroundColor: '#FFFFFF' }} />
+      {error ? <Text style={{ color: c.danger, marginBottom: 12 }}>{error}</Text> : null}
+      <TextInput label="First name" value={firstName} onChangeText={setFirstName} style={{ marginBottom: 12, backgroundColor: c.surface }} />
+      <TextInput label="Last name" value={lastName} onChangeText={setLastName} style={{ marginBottom: 12, backgroundColor: c.surface }} />
+      <TextInput label="Email" value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" style={{ marginBottom: 20, backgroundColor: c.surface }} />
       <Button mode="contained" onPress={save} loading={loading} disabled={loading}>Save Profile</Button>
     </ScrollView>
   );

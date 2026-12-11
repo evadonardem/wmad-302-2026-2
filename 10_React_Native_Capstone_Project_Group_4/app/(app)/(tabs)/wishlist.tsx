@@ -1,12 +1,14 @@
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, Alert, Image, ScrollView, Text, View } from 'react-native';
-import { Button, Card, Title } from 'react-native-paper';
+import { ActivityIndicator, Alert, Image, ScrollView, View } from 'react-native';
+import { Button, Card, Title, Text } from 'react-native-paper';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Product } from '@/types/product';
 import { productApi } from '@/services/productApi';
 import { favoritesStorage } from '@/utils/storage';
+import { useColors } from '@/context/ThemeContext';
 
 export default function WishlistScreen() {
+  const c = useColors();
   const router = useRouter();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -51,14 +53,14 @@ export default function WishlistScreen() {
   };
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: '#F8F9FA' }} contentContainerStyle={{ padding: 20 }}>
+    <ScrollView style={{ flex: 1, backgroundColor: c.background }} contentContainerStyle={{ padding: 20 }}>
       <Button icon="arrow-left" onPress={() => router.back()} compact>Back</Button>
       <Title style={{ marginVertical: 16 }}>Wishlist</Title>
-      {loading ? <ActivityIndicator size="large" color="#1A73E8" /> : null}
-      {error ? <Text style={{ color: '#B3261E', marginBottom: 12 }}>{error}</Text> : null}
+      {loading ? <ActivityIndicator size="large" color={c.primary} /> : null}
+      {error ? <Text style={{ color: c.danger, marginBottom: 12 }}>{error}</Text> : null}
       {!loading && products.length === 0 ? (
         <View style={{ alignItems: 'center', paddingVertical: 48 }}>
-          <Text style={{ color: '#5F6368' }}>Your wishlist is empty.</Text>
+          <Text style={{ color: c.textMuted }}>Your wishlist is empty.</Text>
           <Button
             mode="contained"
             style={{ marginTop: 16 }}
@@ -77,20 +79,20 @@ export default function WishlistScreen() {
           <Card.Content style={{ flexDirection: 'row', alignItems: 'center' }}>
             <Image
               source={{ uri: product.thumbnail }}
-              style={{ width: 76, height: 76, backgroundColor: '#F5F5F5', borderRadius: 8 }}
+              style={{ width: 76, height: 76, backgroundColor: c.surfaceAlt, borderRadius: 8 }}
               resizeMode="contain"
             />
             <View style={{ flex: 1, marginLeft: 12 }}>
-              <Text numberOfLines={2} style={{ fontWeight: '600', color: '#202124' }}>
+              <Text numberOfLines={2} style={{ fontWeight: '600', color: c.text }}>
                 {product.title}
               </Text>
-              <Text style={{ color: '#1A73E8', marginTop: 4 }}>
+              <Text style={{ color: c.primary, marginTop: 4 }}>
                 ${product.price.toFixed(2)}
               </Text>
             </View>
             <Button
               icon="heart"
-              textColor="#B3261E"
+              textColor={c.danger}
               onPress={() => void removeProduct(product)}
               compact
             >

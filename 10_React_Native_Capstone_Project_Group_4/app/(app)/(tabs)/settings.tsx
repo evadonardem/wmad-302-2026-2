@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
-import { Button, Card, Dialog, List, Portal, Switch, Title } from 'react-native-paper';
+import { ScrollView, View } from 'react-native';
+import { Button, Card, Dialog, List, Portal, Switch, Title, Text } from 'react-native-paper';
 import { useRouter } from 'expo-router';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
 import { accountStorage } from '@/services/accountStorage';
 import { favoritesStorage, getStorageItem, setStorageItem } from '@/utils/storage';
 
+import { useAppTheme, useColors } from '@/context/ThemeContext';
 interface AppSettings {
   orderNotificationsEnabled: boolean;
 }
@@ -14,6 +15,8 @@ interface AppSettings {
 const defaultSettings: AppSettings = { orderNotificationsEnabled: false };
 
 export default function SettingsScreen() {
+  const c = useColors();
+  const { isDark, toggleMode } = useAppTheme();
   const router = useRouter();
   const { user } = useAuth();
   const { clearCart } = useCart();
@@ -66,10 +69,18 @@ export default function SettingsScreen() {
   };
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: '#F8F9FA' }} contentContainerStyle={{ padding: 20 }}>
+    <ScrollView style={{ flex: 1, backgroundColor: c.background }} contentContainerStyle={{ padding: 20 }}>
       <Button icon="arrow-left" onPress={() => router.back()} compact>Back</Button>
       <Title style={{ marginVertical: 16 }}>Settings</Title>
-      {error ? <Text style={{ color: '#B3261E', marginBottom: 12 }}>{error}</Text> : null}
+      {error ? <Text style={{ color: c.danger, marginBottom: 12 }}>{error}</Text> : null}
+      <Card style={{ marginBottom: 16 }}>
+        <List.Item
+          title={isDark ? 'Cosmic Aurora (dark)' : 'Aurora Dawn (light)'}
+          description="Switch between light and dark mode"
+          left={(props) => <List.Icon {...props} icon={isDark ? 'weather-night' : 'weather-sunny'} />}
+          right={() => <Switch value={isDark} onValueChange={toggleMode} />}
+        />
+      </Card>
       <Card style={{ marginBottom: 16 }}>
         <List.Item
           title="Order notifications"
@@ -87,13 +98,13 @@ export default function SettingsScreen() {
       <Card>
         <Card.Content>
           <Text style={{ fontSize: 17, fontWeight: '600', marginBottom: 8 }}>Privacy and saved data</Text>
-          <Text style={{ color: '#5F6368', lineHeight: 20, marginBottom: 16 }}>
+          <Text style={{ color: c.textMuted, lineHeight: 20, marginBottom: 16 }}>
             Clear your locally saved cart, wishlist, orders, addresses, and payment methods.
           </Text>
           <Button
             mode="outlined"
             icon="delete-outline"
-            textColor="#B3261E"
+            textColor={c.danger}
             onPress={() => setShowClearDialog(true)}
             disabled={saving || !user}
           >
@@ -118,7 +129,7 @@ export default function SettingsScreen() {
               onPress={() => void clearShoppingData()}
               loading={saving}
               disabled={saving}
-              textColor="#B3261E"
+              textColor={c.danger}
             >
               Clear data
             </Button>

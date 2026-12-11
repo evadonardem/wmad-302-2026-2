@@ -11,23 +11,20 @@
  * 6. Handle loading/error states properly
  * 7. Test with DummyJSON /auth/register endpoint
  */
-import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
-  Alert,
-  ActivityIndicator,
-  TouchableOpacity,
-} from 'react-native';
+import React, { useState, useMemo } from 'react';
+import { View, ScrollView, KeyboardAvoidingView, Platform, Alert, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuth } from '@/context/AuthContext';
-import { Card, Button, TextInput as PaperTextInput, Checkbox } from 'react-native-paper';
-import { styles } from './styles';
+import { Card, Button, TextInput as PaperTextInput, Checkbox, Text } from 'react-native-paper';
+import { createStyles } from '@/constants/authStyles';
+import { useColors } from '@/context/ThemeContext';
+import { AuroraBackdrop, ThemeToggle } from '@/components/AuroraKit';
+import { useAutofillFix } from '@/utils/webAutofillFix';
 
 export default function RegisterScreen() {
+  const c = useColors();
+  const styles = useMemo(() => createStyles(c), [c]);
+  useAutofillFix(c.surfaceAlt, c.text);
   const router = useRouter();
   const { register, isLoading, error, clearError } = useAuth();
 
@@ -83,9 +80,9 @@ export default function RegisterScreen() {
         gender: formData.gender,
       });
       router.replace('/(app)/(tabs)/home');
-    } catch (err) {
-      // Error handled by context
-      console.error('Registration error:', err);
+    } catch {
+      // The error message is stored by the auth context and shown below the form,
+      // so there is no need to log it (console.error opens a red box in development).
     }
   };
 
@@ -105,6 +102,7 @@ export default function RegisterScreen() {
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
+      <AuroraBackdrop />
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         {/* Logo/Brand */}
         <View style={styles.logoContainer}>
@@ -153,7 +151,7 @@ export default function RegisterScreen() {
               onChangeText={(v) => handleFieldChange('username', v)}
               style={styles.input}
               autoCapitalize="none"
-              autoComplete="username"
+              autoComplete={Platform.OS === 'web' ? 'off' : 'username'}
               returnKeyType="next"
               disabled={isLoading}
             />
@@ -167,7 +165,7 @@ export default function RegisterScreen() {
               style={styles.input}
               autoCapitalize="none"
               keyboardType="email-address"
-              autoComplete="email"
+              autoComplete={Platform.OS === 'web' ? 'off' : 'email'}
               returnKeyType="next"
               disabled={isLoading}
             />
@@ -271,6 +269,12 @@ export default function RegisterScreen() {
               </Text>
             </View>
 
+            {error && (
+              <View style={styles.errorContainer}>
+                <Text style={styles.errorText}>{error}</Text>
+              </View>
+            )}
+
             {/* Register Button */}
             <Button
               mode="contained"
@@ -279,10 +283,10 @@ export default function RegisterScreen() {
               style={styles.registerButton}
               disabled={isLoading}
               contentStyle={styles.buttonContent}
+              labelStyle={styles.buttonText}
+              textColor={c.onPrimary}
             >
-              {isLoading ? <ActivityIndicator color="white" size="small" /> : (
-                <Text style={styles.buttonText}>Create Account</Text>
-              )}
+              {isLoading ? 'Creating account...' : 'Create Account'}
             </Button>
 
             {/* Login Link */}
@@ -303,6 +307,9 @@ export default function RegisterScreen() {
           </Text>
         </View>
       </ScrollView>
+      <View style={{ position: 'absolute', top: Platform.OS === 'web' ? 16 : 48, right: 16 }}>
+        <ThemeToggle variant="soft" />
+      </View>
     </KeyboardAvoidingView>
   );
 }

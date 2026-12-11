@@ -4,8 +4,10 @@
     "slug": "10-marketplace-capstone",
     "version": "1.0.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "light",
-    "assetBundlePatterns": ["**/*"],
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.wmad302.marketplace"
@@ -14,22 +16,20 @@
       "package": "com.wmad302.marketplace"
     },
     "web": {
-      "bundler": "metro",
-      "favicon": "./assets/favicon.png"
+      "bundler": "metro"
     },
     "plugins": [
       "expo-router",
-      "expo-font"
+      "expo-font",
+      "expo-image",
+      "expo-splash-screen",
+      "expo-status-bar"
     ],
     "scheme": "marketplace",
     "extra": {
       "router": {
         "origin": false
-      },
-      "eas": {
-        "projectId": "marketplace-capstone"
       }
-    },
-    "owner": "wmad302"
+    }
   }
 }

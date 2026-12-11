@@ -1,22 +1,16 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Image,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Alert, Image, ScrollView, TouchableOpacity, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { productApi } from '@/services/productApi';
 import { Product } from '@/types/product';
-import { Button } from 'react-native-paper';
+import { Button, Text } from 'react-native-paper';
 import { useCart } from '@/context/CartContext';
 import { favoritesStorage } from '@/utils/storage';
+import { useColors } from '@/context/ThemeContext';
 
 export default function ProductDetailScreen() {
+  const c = useColors();
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { addItem, isHydrated } = useCart();
@@ -56,7 +50,7 @@ export default function ProductDetailScreen() {
   if (loading) {
     return (
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-        <ActivityIndicator size="large" color="#1A73E8" />
+        <ActivityIndicator size="large" color={c.primary} />
       </View>
     );
   }
@@ -68,7 +62,7 @@ export default function ProductDetailScreen() {
           {error ?? 'Product not found.'}
         </Text>
         <TouchableOpacity onPress={() => router.back()}>
-          <Text style={{ color: '#1A73E8' }}>Go back</Text>
+          <Text style={{ color: c.primary }}>Go back</Text>
         </TouchableOpacity>
       </View>
     );
@@ -89,23 +83,23 @@ export default function ProductDetailScreen() {
   };
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
+    <ScrollView style={{ flex: 1, backgroundColor: c.surface }}>
       <View style={{ padding: 16, paddingTop: 48 }}>
         <TouchableOpacity onPress={() => router.back()} style={{ width: 40, marginBottom: 8 }}>
-          <MaterialCommunityIcons name="arrow-left" size={28} color="#1A73E8" />
+          <MaterialCommunityIcons name="arrow-left" size={28} color={c.primary} />
         </TouchableOpacity>
         <Image
           source={{ uri: product.thumbnail }}
-          style={{ width: '100%', height: 280, backgroundColor: '#F5F5F5' }}
+          style={{ width: '100%', height: 280, backgroundColor: c.surfaceAlt }}
           resizeMode="contain"
         />
-        <Text style={{ color: '#1A73E8', marginTop: 16 }}>{product.category}</Text>
+        <Text style={{ color: c.primary, marginTop: 16 }}>{product.category}</Text>
         <Text style={{ fontSize: 24, fontWeight: '700', marginTop: 4 }}>{product.title}</Text>
         <Button
           mode="text"
           icon={isFavorite ? 'heart' : 'heart-outline'}
           onPress={() => void toggleFavorite()}
-          textColor={isFavorite ? '#B3261E' : '#1A73E8'}
+          textColor={isFavorite ? c.danger : c.primary}
           style={{ alignSelf: 'flex-start', marginTop: 4 }}
         >
           {isFavorite ? 'Remove from Wishlist' : 'Add to Wishlist'}
@@ -114,16 +108,16 @@ export default function ProductDetailScreen() {
           ${discountedPrice.toFixed(2)}
         </Text>
         <Text style={{ lineHeight: 22, marginTop: 16 }}>{product.description}</Text>
-        <View style={{ marginTop: 28, borderTopWidth: 1, borderTopColor: '#E8EAED', paddingTop: 20 }}>
-          <Text style={{ fontSize: 20, fontWeight: '700', color: '#202124' }}>
+        <View style={{ marginTop: 28, borderTopWidth: 1, borderTopColor: c.border, paddingTop: 20 }}>
+          <Text style={{ fontSize: 20, fontWeight: '700', color: c.text }}>
             Customer Reviews ({product.reviews.length})
           </Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 8, marginBottom: 16 }}>
-            <MaterialCommunityIcons name="star" size={20} color="#F4B400" />
+            <MaterialCommunityIcons name="star" size={20} color={c.star} />
             <Text style={{ fontSize: 16, fontWeight: '700', marginLeft: 4 }}>
               {product.rating.toFixed(1)}
             </Text>
-            <Text style={{ color: '#5F6368', marginLeft: 6 }}>product rating</Text>
+            <Text style={{ color: c.textMuted, marginLeft: 6 }}>product rating</Text>
           </View>
           {product.reviews.length > 0 ? product.reviews.map((review, index) => (
             <View
@@ -131,12 +125,12 @@ export default function ProductDetailScreen() {
               style={{
                 paddingVertical: 14,
                 borderTopWidth: 1,
-                borderTopColor: '#F1F3F4',
+                borderTopColor: c.surfaceAlt,
               }}
             >
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                <Text style={{ fontWeight: '600', color: '#202124' }}>{review.reviewerName}</Text>
-                <Text style={{ color: '#5F6368', fontSize: 12 }}>
+                <Text style={{ fontWeight: '600', color: c.text }}>{review.reviewerName}</Text>
+                <Text style={{ color: c.textMuted, fontSize: 12 }}>
                   {new Date(review.date).toLocaleDateString()}
                 </Text>
               </View>
@@ -146,19 +140,19 @@ export default function ProductDetailScreen() {
                     key={starIndex}
                     name={starIndex < review.rating ? 'star' : 'star-outline'}
                     size={16}
-                    color="#F4B400"
+                    color={c.star}
                   />
                 ))}
-                <Text style={{ color: '#5F6368', fontSize: 12, marginLeft: 6 }}>
+                <Text style={{ color: c.textMuted, fontSize: 12, marginLeft: 6 }}>
                   {review.rating}/5
                 </Text>
               </View>
-              <Text style={{ color: '#3C4043', lineHeight: 20, marginTop: 8 }}>
+              <Text style={{ color: c.text, lineHeight: 20, marginTop: 8 }}>
                 {review.comment}
               </Text>
             </View>
           )) : (
-            <Text style={{ color: '#5F6368', paddingVertical: 16 }}>
+            <Text style={{ color: c.textMuted, paddingVertical: 16 }}>
               No reviews yet for this product.
             </Text>
           )}

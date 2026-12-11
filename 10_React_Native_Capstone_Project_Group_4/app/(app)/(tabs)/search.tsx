@@ -2,28 +2,32 @@
  * Search Screen - Marketplace
  * Search and filter products from DummyJSON.
  */
-import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, ScrollView, FlatList, TouchableOpacity, ActivityIndicator, Image } from 'react-native';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import { View, ScrollView, FlatList, TouchableOpacity, ActivityIndicator, Image } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Card, Title, Button, TextInput as PaperTextInput } from 'react-native-paper';
+import { Card, Title, Button, TextInput as PaperTextInput, Text } from 'react-native-paper';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { productApi } from '@/services/productApi';
 import { Product } from '@/types/product';
-import { styles } from './searchStyles';
+import { createStyles } from '@/constants/searchStyles';
+import { useColors } from '@/context/ThemeContext';
 
 export default function SearchScreen() {
+  const c = useColors();
+  const styles = useMemo(() => createStyles(c), [c]);
   const router = useRouter();
-  const { category: routeCategory } = useLocalSearchParams<{ category?: string }>();
+  const { category: routeCategory, brand: routeBrand } = useLocalSearchParams<{ category?: string; brand?: string }>();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<Product[]>([]);
   const [loading, setLoading] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [brand, setBrand] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<'price' | 'rating' | 'discount' | 'newest'>('rating');
   const [error, setError] = useState<string | null>(null);
 
   const [categories, setCategories] = useState<string[]>([]);
 
-  const loadResults = useCallback(async (searchQuery: string, category: string | null) => {
+  const loadResults = useCallback(async (searchQuery: string, category: string | null, brandName: string | null = null) => {
     setLoading(true);
     setError(null);
     try {
@@ -31,12 +35,13 @@ export default function SearchScreen() {
         ? await productApi.searchProducts(searchQuery.trim(), { limit: 100 })
         : category
           ? await productApi.getProductsByCategory(category, { limit: 100 })
-          : await productApi.getProducts({ limit: 100 });
-      setResults(
+          : await productApi.getProducts({ limit: brandName ? 0 : 100 });
+      let products =
         category && searchQuery.trim()
           ? response.products.filter((product) => product.category === category)
-          : response.products
-      );
+          : response.products;
+      if (brandName) products = products.filter((product) => product.brand === brandName);
+      setResults(products);
     } catch (fetchError: unknown) {
       setError(fetchError instanceof Error ? fetchError.message : 'Failed to load products');
       setResults([]);
@@ -47,9 +52,11 @@ export default function SearchScreen() {
 
   useEffect(() => {
     const category = Array.isArray(routeCategory) ? routeCategory[0] : routeCategory;
+    const brandParam = Array.isArray(routeBrand) ? routeBrand[0] : routeBrand;
     setSelectedCategory(category ?? null);
-    void loadResults('', category ?? null);
-  }, [loadResults, routeCategory]);
+    setBrand(brandParam ?? null);
+    void loadResults('', category ?? null, brandParam ?? null);
+  }, [loadResults, routeCategory, routeBrand]);
 
   useEffect(() => {
     productApi.getCategories()
@@ -59,7 +66,7 @@ export default function SearchScreen() {
       });
   }, []);
 
-  const handleSearch = () => void loadResults(query, selectedCategory);
+  const handleSearch = () => void loadResults(query, selectedCategory, brand);
 
   const renderResult = ({ item }: { item: Product }) => {
     const discountedPrice = item.price * (1 - item.discountPercentage / 100);
@@ -100,17 +107,17 @@ export default function SearchScreen() {
           value={query}
           onChangeText={setQuery}
           onSubmitEditing={handleSearch}
-          left={<MaterialCommunityIcons name="magnify" size={24} color="#5F6368" style={{ marginLeft: 12 }} />}
+          left={<MaterialCommunityIcons name="magnify" size={24} color={c.textMuted} style={{ marginLeft: 12 }} />}
           right={
             query ? (
               <TouchableOpacity
                 onPress={() => {
                   setQuery('');
-                  void loadResults('', selectedCategory);
+                  void loadResults('', selectedCategory, brand);
                 }}
                 style={styles.clearButton}
               >
-                <MaterialCommunityIcons name="close" size={24} color="#5F6368" style={{ marginRight: 12 }} />
+                <MaterialCommunityIcons name="close" size={24} color={c.textMuted} style={{ marginRight: 12 }} />
               </TouchableOpacity>
             ) : (
               <TouchableOpacity onPress={handleSearch} disabled={loading} style={styles.searchButton}>
@@ -142,7 +149,7 @@ export default function SearchScreen() {
               onPress={() => {
                 const category = selectedCategory === item ? null : item;
                 setSelectedCategory(category);
-                void loadResults(query, category);
+                void loadResults(query, category, brand);
               }}
             >
               <Text style={[
@@ -156,6 +163,21 @@ export default function SearchScreen() {
           keyExtractor={(item) => item}
         />
       </View>
+
+      {/* Active brand filter (from Featured Brands) */}
+      {brand && (
+        <View style={styles.filterSection}>
+          <TouchableOpacity
+            style={[styles.filterChip, styles.filterChipSelected]}
+            onPress={() => {
+              setBrand(null);
+              void loadResults(query, selectedCategory, null);
+            }}
+          >
+            <Text style={[styles.filterChipText, styles.filterChipTextSelected]}>Brand: {brand}  ✕</Text>
+          </TouchableOpacity>
+        </View>
+      )}
 
       {/* Sort Options */}
       <View style={styles.sortSection}>
@@ -188,16 +210,16 @@ export default function SearchScreen() {
         </Title>
         {loading ? (
           <View style={styles.loadingCenter}>
-            <ActivityIndicator size="large" color="#1A73E8" />
+            <ActivityIndicator size="large" color={c.primary} />
           </View>
         ) : error ? (
           <View style={styles.emptyState}>
             <Text style={styles.emptyText}>{error}</Text>
-            <Button mode="contained" onPress={() => void loadResults(query, selectedCategory)}>Retry</Button>
+            <Button mode="contained" onPress={() => void loadResults(query, selectedCategory, brand)}>Retry</Button>
           </View>
         ) : results.length === 0 ? (
           <View style={styles.emptyState}>
-            <MaterialCommunityIcons name="magnify" size={64} color="#DADCE0" />
+            <MaterialCommunityIcons name="magnify" size={64} color={c.border} />
             <Text style={styles.emptyText}>No products found</Text>
             <Text style={styles.emptySubtext}>
               {query ? 'Try a different search term' : 'Try another category or search term'}
@@ -213,6 +235,7 @@ export default function SearchScreen() {
             })}
             renderItem={renderResult}
             keyExtractor={(item) => item.id.toString()}
+            scrollEnabled={false} // the page's ScrollView does the scrolling
             contentContainerStyle={styles.resultsList}
             ItemSeparatorComponent={() => <View style={styles.separator} />}
           />

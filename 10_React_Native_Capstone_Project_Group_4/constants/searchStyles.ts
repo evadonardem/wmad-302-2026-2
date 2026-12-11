@@ -2,11 +2,12 @@
  * Search Screen Styles - Shared base
  */
 import { StyleSheet } from 'react-native';
+import { AppColors } from '@/constants/theme';
 
-export const styles = StyleSheet.create({
+export const createStyles = (c: AppColors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8F9FA',
+    backgroundColor: c.background,
   },
   content: {
     paddingHorizontal: 16,
@@ -17,19 +18,19 @@ export const styles = StyleSheet.create({
   },
   searchInput: {
     height: 52,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: c.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: c.border,
     paddingHorizontal: 16,
     fontSize: 16,
-    color: '#202124',
+    color: c.text,
   },
   clearButton: {
     padding: 8,
   },
   searchButton: {
-    backgroundColor: '#1A73E8',
+    backgroundColor: c.primary,
     borderRadius: 12,
     paddingHorizontal: 16,
     justifyContent: 'center',
@@ -45,7 +46,7 @@ export const styles = StyleSheet.create({
   filterTitle: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#202124',
+    color: c.text,
     marginBottom: 12,
   },
   filterList: {
@@ -57,20 +58,20 @@ export const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
-    backgroundColor: '#FFFFFF',
+    borderColor: c.border,
+    backgroundColor: c.surface,
   },
   filterChipSelected: {
-    backgroundColor: '#1A73E8',
-    borderColor: '#1A73E8',
+    backgroundColor: c.primary,
+    borderColor: c.primary,
   },
   filterChipText: {
     fontSize: 13,
     fontWeight: '500',
-    color: '#1A73E8',
+    color: c.primary,
   },
   filterChipTextSelected: {
-    color: '#FFFFFF',
+    color: c.onPrimary,
   },
   sortOptions: {
     flexDirection: 'row',
@@ -82,20 +83,20 @@ export const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
-    backgroundColor: '#FFFFFF',
+    borderColor: c.border,
+    backgroundColor: c.surface,
   },
   sortChipSelected: {
-    backgroundColor: '#1A73E8',
-    borderColor: '#1A73E8',
+    backgroundColor: c.primary,
+    borderColor: c.primary,
   },
   sortChipText: {
     fontSize: 13,
     fontWeight: '500',
-    color: '#1A73E8',
+    color: c.primary,
   },
   sortChipTextSelected: {
-    color: '#FFFFFF',
+    color: c.onPrimary,
   },
   resultsSection: {
     marginTop: 8,
@@ -103,7 +104,7 @@ export const styles = StyleSheet.create({
   resultsTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#202124',
+    color: c.text,
     marginBottom: 16,
   },
   resultsList: {
@@ -114,7 +115,7 @@ export const styles = StyleSheet.create({
   },
   card: {
     borderRadius: 12,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: c.surface,
   },
   resultContent: {
     flexDirection: 'row',
@@ -132,7 +133,7 @@ export const styles = StyleSheet.create({
   },
   resultCategory: {
     fontSize: 11,
-    color: '#1A73E8',
+    color: c.primary,
     fontWeight: '600',
     textTransform: 'uppercase',
     marginBottom: 4,
@@ -140,7 +141,7 @@ export const styles = StyleSheet.create({
   resultTitle: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#202124',
+    color: c.text,
     marginBottom: 4,
   },
   resultPrice: {
@@ -152,11 +153,11 @@ export const styles = StyleSheet.create({
   currentPrice: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#1A73E8',
+    color: c.primary,
   },
   originalPrice: {
     fontSize: 13,
-    color: '#9E9E9E',
+    color: c.textFaint,
     textDecorationLine: 'line-through',
   },
   resultMeta: {
@@ -165,14 +166,14 @@ export const styles = StyleSheet.create({
     marginBottom: 4,
   },
   difficultyChip: {
-    backgroundColor: '#FFF3E0',
+    backgroundColor: c.warningSoft,
   },
   cuisineChip: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: c.successSoft,
   },
   resultDetails: {
     fontSize: 12,
-    color: '#5F6368',
+    color: c.textMuted,
   },
   loadingCenter: {
     paddingVertical: 40,
@@ -185,12 +186,12 @@ export const styles = StyleSheet.create({
   emptyText: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#202124',
+    color: c.text,
     marginTop: 16,
   },
   emptySubtext: {
     fontSize: 14,
-    color: '#5F6368',
+    color: c.textMuted,
     marginTop: 4,
   },
   separator: {
@@ -199,20 +200,20 @@ export const styles = StyleSheet.create({
   guideContainer: {
     marginTop: 24,
     padding: 16,
-    backgroundColor: '#E8F0FE',
+    backgroundColor: c.primarySoft,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#D0E1F9',
+    borderColor: c.primaryBorder,
   },
   guideTitle: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#1A73E8',
+    color: c.primary,
     marginBottom: 8,
   },
   guideText: {
     fontSize: 13,
-    color: '#3C4043',
+    color: c.text,
     lineHeight: 20,
   },
 });
