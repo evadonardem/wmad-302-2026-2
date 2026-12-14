@@ -2,7 +2,7 @@
 
 - Rubric: 9 tasks × 5 pts = 45 pts
 - Due: 2026-09-04 (late penalty prorated daily: 12.5%/7 days, max 62.5%)
-- Last evaluated: 2026-12-14T10:41:03+08:00
+- Last evaluated: 2026-12-14T10:47:59+08:00
 
 ## Summary
 
@@ -30,7 +30,7 @@
 | 01_JS_Fundamentals_Part1_Maging_Geovannie | 5 | 4 | 5 | 5 | 5 | 5 | 5 | 4 | 5 | 43 | 0.73 | 1.3% | 42.44 | all asserts pass; T8 Math.round rounding; over-engineered T3/T4 wrappers |
 | 01_JS_Fundamentals_Part1_Sapino_Kane | 2 | 2 | 5 | 4 | 4 | 5 | 5 | 4 | 4 | 35 | 21.65 | 38.66% | 21.47 | T1 typo `isSenoirorPWD` kills senior branch; T2 wrong senior formula (assert fails) |
 | 01_JS_Fundamentals_Part1_Tudlong_Cymar | 3 | 4 | 4 | 5 | 4 | 5 | 5 | 4 | 4 | 38 | 29.44 | 52.58% | 18.02 | run*Tests deleted — graded from code reading per waiver; official asserts verified 19/19 |
-| 01_JS_Fundamentals_Part1_Wasigan_Charlyne | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 55.86 | 62.5% | 0 | not attempted — all 9 task bodies left as TODO; submission byte-identical to StarterKit |
+| 01_JS_Fundamentals_Part1_Wasigan_Charlyne | 5 | 4 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 44 | 55.88 | 62.5% | 16.5 | regraded from restored all-tasks commit 7f7ef20da (work was misplaced in StarterKit path, moved to proper folder per instructor); T2 else-0 for non-boolean flag |
 
 ## Details
 
@@ -379,17 +379,18 @@
 - Remarks: deleting the official test runners remains a policy violation worth flagging to the student; T1 threshold bug is the main code gap
 
 ### 01_JS_Fundamentals_Part1_Wasigan_Charlyne
-- Harness: 6 M01 asserts fail; M02 crash (`wallet.cashIn is not a function`); M03 crash in isolation (reading `snacks` of undefined); M04 crash in isolation (`calc is not a function`); M05 2 asserts fail in isolation
-- T1 (evaluateAyudaEligibility): 0 — TODO left, function returns undefined
-- T2 (computeJollibeeBill): 0 — TODO left, function returns undefined
-- T3 (GCashAccount): 0 — constructor sets accountName/balance only; cashIn/sendMoney/getBalance TODO (never defined)
-- T4 (getBarangayName): 0 — TODO left, returns undefined
-- T5 (summarizeSariSariSales): 0 — TODO left, returns undefined
-- T6 (extractUniqueBarangays): 0 — TODO left, returns undefined
-- T7 (memoize): 0 — TODO left, returns undefined (`calc is not a function`)
-- T8 (createJeepneyFareCalculator): 0 — TODO left, returns undefined
-- T9 (retryGcashPayment): 0 — TODO left, resolves undefined without calling paymentFn
-- Tampering: none — submission byte-identical to StarterKit (`diff -r` clean, including index.js and run*Tests); work simply not attempted
-- Remarks: on-time status n/a — submitted 55.86 days late, but earned 0/45 so the 62.5% cap does not change the final score
-- Submission commit: 053f7572 (2026-10-30T20:36:56+08:00)
-- Late penalty: 55.86 days late → 62.5% deduction (capped) → final 0/45 (earned 0/45)
+- Harness: all 19 asserts pass, 0 failures (exit 0) — run in the proper folder after restoration
+- Scoring basis: instructor waiver — implementations were authored in commit 7f7ef20da (2026-10-30) under `StarterKit/…/topics/*.js` instead of this folder, then reverted from the StarterKit path by 9108ae0ae before PR #172 merged the bare initial folder; restored verbatim (byte-identical to 7f7ef20da) into `topics/*.js` here on 2026-12-14 per instructor decision and graded from this folder
+- T1 (evaluateAyudaEligibility): 5 — `citizen.dependentCount ?? 0` and `citizen.isSeniorPWD === true || (citizen.isLowIncome === true && dependentCount >= 3)` (probe: truthy non-`true` flag correctly returns false)
+- T2 (computeJollibeeBill): 4 — `typeof rawPrice !== 'number' || !Number.isFinite(rawPrice) || rawPrice <= 0` → 0, `=== true` → ×0.80, `=== false` → ×1.12, `Number(total.toFixed(2))` all correct, but the unspecified non-boolean-flag branch returns 0 (`(100, undefined)` → 0 instead of the VAT default 112)
+- T3 (GCashAccount): 5 — cashIn/sendMoney defined in constructor, `return this` both mutators, ₱15 fee via `this.balance < amount + 15` throwing `Error('Insufficient GCash Balance')`, `'₱' + this.balance.toFixed(2)`
+- T4 (getBarangayName): 5 — `resident?.address?.barangay?.name ?? 'Unregistered Barangay'`
+- T5 (summarizeSariSariSales): 5 — filter `status !== 'voided' && !== 'refunded'`, then `reduce` with full `{ snacks: 0, drinks: 0, canned: 0 }` seed (`Object.hasOwn` guard)
+- T6 (extractUniqueBarangays): 5 — `riders.flatMap(...)` + `[...new Set(allBarangays)].sort((a, b) => a.localeCompare(b))` (leftover TODO comment above the body is cosmetic)
+- T7 (memoize): 5 — `Map` cache keyed by `JSON.stringify(args)`, `cache.has(key)` returned without re-execution (probe: cached `undefined` executes once)
+- T8 (createJeepneyFareCalculator): 5 — `Math.max(0, distanceKm - 4)`, ×1.75/km, `isStudentOrSenior === true` discount gate, `Number(total.toFixed(2))`
+- T9 (retryGcashPayment): 5 — `while (true)` with `attempts` incremented only on failure and `attempts >= retries` throwing the final error = initial + retries executions (probes: retries=0 → 1 attempt, retries=2 → 3 attempts), delay between attempts
+- Tampering: none — all 19 `console.assert` statements identical to StarterKit modulo whitespace reformatting (verified normalized); index.js byte-identical
+- Submission commit: 7f7ef20d (2026-10-30T21:04:55+08:00) — the author's actual `--all tasks` commit, misplaced under the StarterKit path
+- Late penalty: 55.88 days late → 62.5% deduction (capped) → final 16.5/45 (earned 44/45)
+- Remarks: originally misplaced work recovered from git history and restored verbatim into the proper folder; the merged PR #172 copy was a bare StarterKit copy because the StarterKit restore (9108ae0ae) preceded the merge
