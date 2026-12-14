@@ -4,7 +4,7 @@
 - Due: 2026-09-30 (late penalty prorated daily: 12.5%/7 days, max 62.5%)
 - Verified via docker compose (localhost:800N) + headless Playwright harness
   (all external API traffic mocked with fixtures — zero live calls)
-- Last evaluated: 2026-11-04T04:06:26+08:00
+- Last evaluated: 2026-12-14T11:20:19+08:00
 
 ## Summary
 
@@ -25,8 +25,12 @@
 | 04_React_My_First_App_Liwanag_Denie | 10 | 10 | 12 | 10 | 6 | 48 | 0 | 0% | 48 | on time; theme toggle inert (CssBaseline never rendered) |
 | 04_React_My_First_App_Ngalob_AdrianLee | 10 | 10 | 12 | 10 | 8 | 50 | 2.81 | 5.02% | 47.49 | all checks pass; late |
 | 04_React_My_First_App_Segundo_Kypler_Lloyd | 10 | 10 | 12 | 10 | 8 | 50 | 2.76 | 4.92% | 47.54 | all checks pass; late |
-| 04_React_My_First_App_Soliman_Chenzen | 0 | 5 | 0 | 0 | 8 | 13 | 9.73 | 17.38% | 10.73 | heavy architecture rework; offline-only service |
+| 04_React_My_First_App_Soliman_Chenzen | 0 | 5 | 0 | 0 | 8 | 13 | 9.73 | 17.38% | 10.74 | heavy architecture rework; offline-only service |
 | 04_React_My_First_App_Tudlong_Cymar | 10 | 10 | 12 | 10 | 8 | 50 | 0 | 0% | 50 | on time; all checks pass |
+| 04_React_My_First_App_Bangon_Norlyn | 10 | 10 | 12 | 10 | 5 | 47 | 11.46 | 20.46% | 37.38 | theme palette typo (`node:'dark'`); late |
+| 04_React_My_First_App_Corton_Jimrey | 10 | 10 | 12 | 9 | 8 | 49 | 11.89 | 21.24% | 38.59 | stale-state tag lag on first Next Quote; late |
+| 04_React_My_First_App_Maging_Geovannie | 7 | 10 | 12 | 10 | 8 | 47 | 0 | 0% | 47 | on time; no useRef/inputRef (controlled onChange Select) |
+| 04_React_My_First_App_Sapino_Kane | 7 | 4 | 4 | 6 | 6 | 27 | 1.64 | 2.93% | 26.21 | blank page — ReferenceErrors, dead button, literal tags endpoint; late |
 
 ## Details
 
@@ -234,8 +238,8 @@
 - 3. Mapping: 0/12 — `text_author_mapped` ❌ (local object format ≠ fixture), `chips_from_quote_tags` ❌ (no `tags` property), `select_options_from_tags` ❌ (no `/tags` fetch), `conditional_color` ❌ (no tag selection), `refresh_updates_quote` ❌ (no API, just local `setTimeout`)
 - 4. Async: 0/10 — `quote_request_captured` ❌ / `tags_endpoint_called` ❌ / `tags_param_interpolated` ❌ / `static.service_axios_try_catch` ❌ / `error_fallback` ❌: service is a 61-quote local array with **zero HTTP** (no axios, no fetch, no `?tags=`); catch only `console.error`s
 - 5. Theme: 8/8 — ThemeProvider + palette mode ✅, SpeedDial wiring ✅, actions ✅, toggle flipped background ✅, 375px ok ✅
-- Submission commit: 2026-10-09T17:23:45+08:00 (1 commit, before due); first = same
-- Late penalty: 9.73 days → 17.38% → final 10.73/50
+- Submission commit: 2026-10-10T17:35:13+08:00 (5 commits, method=direct); first 2026-09-26T16:08:35+08:00
+- Late penalty: 9.73 days → 17.38% → final 10.74/50
 - Remarks: Student replaced the entire async-service architecture with a local dataset + music-player UI (auto-advance, swipe, text-size slider). Core rubric requirement (live API via axios with `?tags=` interpolation and `/tags` fetch) is absent — all section-4 behavioral rows are genuine failures, not harness quirks. Extra credit-style extras noted only in remarks; no bonus per locked policy.
 
 ### 04_React_My_First_App_Tudlong_Cymar
@@ -250,3 +254,55 @@
 - Submission commit: 2026-09-30T16:45:22+08:00; first 2026-09-26T18:03:12+08:00
 - Late penalty: 0 days → 0% → final 50/50
 - Remarks: Clean sweep — every static and behavioral check passed; only 3 template-noise console warnings (filtered).
+
+### 04_React_My_First_App_Bangon_Norlyn
+
+- Harness: 36 passed / 3 failed (`artifacts/wmad-302-2026-2-04_React_My_First_App_Submissions/04_React_My_First_App_Bangon_Norlyn/report.json`)
+- Docker: up ✅, HTTP 200 ✅
+- 1. Hooks & Refs: 10/10 — `quote_state` ✅ full after code read (probe false negative: `useState({ text: '', author: '', tags: [] })` instead of literal `useState({})` — quote state verified), `tags_state` ✅, `selected_tag_state` ✅, `use_ref_present` ✅, `input_ref_binding` ✅ (`inputRef={selectTagRef}` + value/onChange), `app_dark_mode_state` ✅
+- 2. Lifecycle: 10/10 — effect with deps `[]` calls both loaders ✅, `quote_on_mount` ✅, `tags_on_mount` (8 options) ✅, `no_request_loop` (2, StrictMode) ✅, clean console + no page errors ✅
+- 3. Mapping: 12/12 — `text_author_mapped` ✅, `chips_from_quote_tags` exact `[wisdom, inspiration]` ✅, `select_options_from_tags` ✅, `conditional_color` (`MuiChip-colorSuccess`) ✅, `refresh_updates_quote` ✅
+- 4. Async: 10/10 — `?tags=wisdom` captured ✅, `/api/tags` called ✅, 500 → fallback ✅, axios try/catch + payload→`{text,author,tags}` mapping ✅
+- 5. Theme: 5/8 — `theme_provider` ✅, `theme_mode_param` ❌ (`palette: { node: 'dark' }` — typo, hard-coded wrong key, `mode` param ignored; `<CssBaseline />` also rendered outside `ThemeProvider`), `speeddial_map` ✅, `app_actions` ✅, `toggle_changes_bg` ❌ (no action changed the fingerprint), 375px ok ✅ — mechanical 4.5 rounds up to 5 (anchor band: wiring present but broken `createTheme`)
+- Submission commit: 2026-10-12T10:57:12+08:00 (3 commits, method=direct); first 2026-09-26T15:58:47+08:00
+- Late penalty: 11.46 days → 20.46% → final 37.38/50
+- Remarks: All deductions are Theme — `static.theme_mode_param` + `theme.toggle_changes_bg` are genuine (App.jsx `palette:{node:'dark'}`), not harness quirks; `static.quote_state` probe miss is a false negative verified in code. 4 raw template-noise console warnings (filtered).
+
+### 04_React_My_First_App_Corton_Jimrey
+
+- Harness: 38 passed / 1 failed (`artifacts/wmad-302-2026-2-04_React_My_First_App_Submissions/04_React_My_First_App_Corton_Jimrey/report.json`)
+- Docker: up ✅, HTTP 200 ✅
+- 1. Hooks & Refs: 10/10 — all six rows ✅ (`quote_state`, `tags_state`, `selected_tag_state`, `use_ref_present`, `input_ref_binding` bound via `inputRef={selectTagRef}`, App dark-mode state)
+- 2. Lifecycle: 10/10 — effect with deps `[]` calls both loaders ✅, quote on mount ✅, 8 tag options on mount ✅, no request loop ✅, clean console + no page errors ✅
+- 3. Mapping: 12/12 — text/author ✅, chips exact `[wisdom, inspiration]` ✅, select options ✅, `MuiChip-colorSuccess` ✅, refresh replaces quote ✅
+- 4. Async: 9/10 — `quote_request_captured` ✅, `tags_param_interpolated` ❌ half (see Remarks), `tags_endpoint_called` ✅, `error_fallback` ✅, `service_axios_try_catch` ✅ — mechanical 8.5 rounds up to 9
+- 5. Theme: 8/8 — ThemeProvider + `palette.mode` mapping ✅, SpeedDial map ✅, actions+onClick ✅, toggle flipped background ✅, 375px ok ✅
+- Submission commit: 2026-10-12T21:26:07+08:00 (2 commits, method=direct); first 2026-10-10T16:08:32+08:00
+- Late penalty: 11.89 days → 21.24% → final 38.59/50
+- Remarks: Sole rubric deduction — `async.tags_param_interpolated`: `loadRandomQuote` reads `filteredTag` from `selectTagRef` but then calls `getRandomQuote(selectedTag)` (stale state, still `null` on the first click after picking `wisdom`), so that GET has no `?tags=`; `setSelectedTag(filteredTag)` then makes the *next* click send `?tags=wisdom` (captured in the API list during the 500 phase). Service interpolation code is correct, so half credit per the skill's builds-the-`?tags=`-in-code rule. 4 raw template-noise console warnings (filtered).
+
+### 04_React_My_First_App_Maging_Geovannie
+
+- Harness: 37 passed / 2 failed (`artifacts/wmad-302-2026-2-04_React_My_First_App_Submissions/04_React_My_First_App_Maging_Geovannie/report.json`)
+- Docker: up ✅, HTTP 200 ✅
+- 1. Hooks & Refs: 7/10 — `quote_state` ✅, `tags_state` ✅, `selected_tag_state` ✅ (default `''`), `use_ref_present` ❌ (no `useRef` call at all in QuoteOfTheDay), `input_ref_binding` ❌ (Select is controlled via `value`/`onChange` state instead), `app_dark_mode_state` ✅ — mechanical 6.5 rounds up to 7 (anchor band: states fine but ref missing)
+- 2. Lifecycle: 10/10 — effect with deps `[]` calls both loaders ✅, quote on mount ✅, tags on mount ✅, no request loop ✅, clean console + no page errors ✅
+- 3. Mapping: 12/12 — text/author ✅, chips exact `[wisdom, inspiration]` ✅, select options ✅, `MuiChip-colorSuccess` ✅, refresh replaces quote ✅
+- 4. Async: 10/10 — `?tags=wisdom` captured ✅, `/api/tags` called ✅, 500 → fallback ✅, axios try/catch + mapping ✅
+- 5. Theme: 8/8 — ThemeProvider + `palette.mode` ✅, SpeedDial map ✅, actions+onClick ✅, toggle flipped background ✅, 375px ok ✅
+- Submission commit: 2026-09-29T11:44:26+08:00 (4 commits, method=direct); first 2026-09-26T16:27:47+08:00
+- Late penalty: 0 days → 0% → final 47/50
+- Remarks: Functionally complete (all behavioral checks pass) via a controlled Select, but the ref technique is genuinely absent — `static.use_ref_present` + `static.input_ref_binding` fail in code, not just probes. 1 raw template-noise console warning (`tooltipTitle`, filtered).
+
+### 04_React_My_First_App_Sapino_Kane
+
+- Harness: 24 passed / 15 failed (`artifacts/wmad-302-2026-2-04_React_My_First_App_Submissions/04_React_My_First_App_Sapino_Kane/report.json`)
+- Docker: up ✅, HTTP 200 ✅ (page itself renders blank — see Remarks)
+- 1. Hooks & Refs: 7/10 — `quote_state` ✅, `tags_state` ✅, `selected_tag_state` ✅, `use_ref_present` ✅ (declared), `input_ref_binding` ❌ (`selectTagRef = useRef(null)` never attached — Select has no `inputRef`/`value`/`onChange`), `app_dark_mode_state` ✅ — mechanical 8 capped to 7 per anchor (states fine but ref unbound = 5–7, same pattern as Batil_Charlie)
+- 2. Lifecycle: 4/10 — `effect_present` ✅ (deps `[]`), `effect_calls_loaders` ❌ half (`loadRandomQuote()` called but effect then calls `LoadTags()` — capital-L typo, `ReferenceError: LoadTags is not defined` on mount), `quote_on_mount` ❌, `tags_on_mount` ❌ (no MUI Select found; blank page), `no_request_loop` ✅ (2 quote GETs), `load.no_console_errors` ✅, `load.no_page_errors_final` ❌ (`LoadTags`/`setQuote is not defined` ReferenceErrors) — anchor band ≤4: page throws
+- 3. Mapping: 4/12 — `text_author_mapped` ❌ (TODO 7/8 left as literal `""` and `— `, no `{quote.text}`/`{quote.author}` binding), `chips_from_quote_tags` ❌ half (`quote.tags?.map` code present but quote never populates), `select_options_from_tags` ❌ half (`tags.map` code present but tags never load), `conditional_color` ❌ half (exact `selectedTag === t ? 'success' : 'secondary'` ternary present but never rendered), `refresh_updates_quote` ❌ (Next Quote Button has no `onClick` at all)
+- 4. Async: 6/10 — `quote_request_captured` ✅ (2 GETs captured, albeit to the wrong host `https://vercel.app/quotes/random`), `tags_param_interpolated` ❌ half (service builds `?tags=${selectedTag}` correctly but the dead button / unselectable tag means it is never exercised), `tags_endpoint_called` ❌ (`getTags` calls `axios.get('${API_URL}/tags')` — single-quoted literal, no interpolation, no `/tags` GET ever captured), `error_fallback` ❌ half (service catch returns a correct fallback object, but the component crashes on `setQuote` so no fallback ever renders), `service_axios_try_catch` ✅ — mechanical 5.5 rounds up to 6
+- 5. Theme: 6/8 — `theme_provider` ✅, `theme_mode_param` ✅ (`palette: { mode }`), `speeddial_map` ✅, `app_actions` ✅, `toggle_changes_bg` ❌ (no `.MuiSpeedDial-fab` found — page is blank from the QuoteOfTheDay crash; App/GeneralSettings wiring itself is correct), 375px ok ✅ — mechanical 5.5 rounds up to 6
+- Submission commit: 2026-10-02T15:23:09+08:00 (2 commits, method=direct; author `KITSmae`); first 2026-09-26T15:58:05+08:00
+- Late penalty: 1.64 days → 2.93% → final 26.21/50
+- Remarks: Root causes are case typos in QuoteOfTheDay — setter declared `setquote` but loader calls `setQuote(result)` (`ReferenceError`), and the mount effect calls `LoadTags()` for `loadTags` — together they blank the page (screenshots are all-white), so no quote, chips, Select, button or SpeedDial is ever reachable despite correct-looking mapping/service snippets. Also genuine: dead Next Quote button (no `onClick`), unbound `inputRef`, literal `'${API_URL}/tags'` in `getTags`, and `API_URL = 'https://vercel.app'` (wrong host). Half-points above are only for code snippets verified present in source; every behavioral failure was confirmed in code, none is a harness quirk.
