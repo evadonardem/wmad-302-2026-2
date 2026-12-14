@@ -3,7 +3,7 @@
 - Rubric: base React Native / Expo installation = 10 pts (partial credit 10/5/2/0)
 - Due: 2026-10-17 (late penalty prorated daily: 12.5%/7 days, max 62.5%)
 - Verified via npm install + `expo export --platform web`
-- Last evaluated: 2026-12-01T21:17:40.507Z
+- Last evaluated: 2026-12-14T03:44:34.854Z
 
 ## Summary
 
@@ -20,6 +20,7 @@
 | 06_React_Native_Test_Run_Diwan_Mark_Neil | 10 | 0 | 0% | 10 | on time |
 | 06_React_Native_Test_Run_Dumalti_Khivieron | 10 | 0 | 0% | 10 | on time |
 | 06_React_Native_Test_Run_Laoeng_Vera | 10 | 0 | 0% | 10 | on time |
+| 06_React_Native_Test_Run_Lindawam_Cristy | 10 | 1.58 | 2.81% | 9.72 | late 1.58d |
 | 06_React_Native_Test_Run_Liwanag_Denie | 10 | 0 | 0% | 10 | on time |
 | 06_React_Native_Test_Run_Maging_Geovannie | 10 | 0 | 0% | 10 | on time |
 | 06_React_Native_Test_Run_Ngalob_AdrianLee | 10 | 0 | 0% | 10 | on time |
@@ -198,3 +199,13 @@
 - Submission commit: ce3b9bd58 (2026-10-19T08:14:53+08:00)
 - Late penalty: 1.34 days → 2.4% → final 9.76/10
 - Remarks: Submitted 2026-10-19T08:14:53+08:00, 1.34 days after due date.
+
+### 06_React_Native_Test_Run_Lindawam_Cristy
+
+- Harness: build ✅ (`artifacts/wmad-302-2026-2-06_React_Native_Test_Run_Submissions/06_React_Native_Test_Run_Lindawam_Cristy/report.json`)
+- Skeleton: package.json ✅, expo/react-native deps ✅, entry point ✅
+- Install: `npm ci` ✅
+- Build: `expo export --platform web` ✅
+- Submission commit: 89b82281e (2026-10-19T13:49:13+08:00)
+- Late penalty: 1.58 days → 2.81% → final 9.72/10
+- Remarks: Submitted 2026-10-19T13:49:13+08:00, 1.58 days after due date.
