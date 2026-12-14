@@ -2,7 +2,7 @@
 
 - Rubric: 9 tasks × 5 pts = 45 pts
 - Due: 2026-09-04 (late penalty prorated daily: 12.5%/7 days, max 62.5%)
-- Last evaluated: 2026-10-15T23:35:57+08:00
+- Last evaluated: 2026-12-14T10:41:03+08:00
 
 ## Summary
 
@@ -30,6 +30,7 @@
 | 01_JS_Fundamentals_Part1_Maging_Geovannie | 5 | 4 | 5 | 5 | 5 | 5 | 5 | 4 | 5 | 43 | 0.73 | 1.3% | 42.44 | all asserts pass; T8 Math.round rounding; over-engineered T3/T4 wrappers |
 | 01_JS_Fundamentals_Part1_Sapino_Kane | 2 | 2 | 5 | 4 | 4 | 5 | 5 | 4 | 4 | 35 | 21.65 | 38.66% | 21.47 | T1 typo `isSenoirorPWD` kills senior branch; T2 wrong senior formula (assert fails) |
 | 01_JS_Fundamentals_Part1_Tudlong_Cymar | 3 | 4 | 4 | 5 | 4 | 5 | 5 | 4 | 4 | 38 | 29.44 | 52.58% | 18.02 | run*Tests deleted — graded from code reading per waiver; official asserts verified 19/19 |
+| 01_JS_Fundamentals_Part1_Wasigan_Charlyne | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 55.86 | 62.5% | 0 | not attempted — all 9 task bodies left as TODO; submission byte-identical to StarterKit |
 
 ## Details
 
@@ -376,3 +377,19 @@
 - Submission commit: c40d5dae (2026-10-04T10:37:53+08:00)
 - Late penalty: 29.44 days late → 52.58% deduction → final 18.02/45 (earned 38/45)
 - Remarks: deleting the official test runners remains a policy violation worth flagging to the student; T1 threshold bug is the main code gap
+
+### 01_JS_Fundamentals_Part1_Wasigan_Charlyne
+- Harness: 6 M01 asserts fail; M02 crash (`wallet.cashIn is not a function`); M03 crash in isolation (reading `snacks` of undefined); M04 crash in isolation (`calc is not a function`); M05 2 asserts fail in isolation
+- T1 (evaluateAyudaEligibility): 0 — TODO left, function returns undefined
+- T2 (computeJollibeeBill): 0 — TODO left, function returns undefined
+- T3 (GCashAccount): 0 — constructor sets accountName/balance only; cashIn/sendMoney/getBalance TODO (never defined)
+- T4 (getBarangayName): 0 — TODO left, returns undefined
+- T5 (summarizeSariSariSales): 0 — TODO left, returns undefined
+- T6 (extractUniqueBarangays): 0 — TODO left, returns undefined
+- T7 (memoize): 0 — TODO left, returns undefined (`calc is not a function`)
+- T8 (createJeepneyFareCalculator): 0 — TODO left, returns undefined
+- T9 (retryGcashPayment): 0 — TODO left, resolves undefined without calling paymentFn
+- Tampering: none — submission byte-identical to StarterKit (`diff -r` clean, including index.js and run*Tests); work simply not attempted
+- Remarks: on-time status n/a — submitted 55.86 days late, but earned 0/45 so the 62.5% cap does not change the final score
+- Submission commit: 053f7572 (2026-10-30T20:36:56+08:00)
+- Late penalty: 55.86 days late → 62.5% deduction (capped) → final 0/45 (earned 0/45)
