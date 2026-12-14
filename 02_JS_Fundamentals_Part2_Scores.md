@@ -2,7 +2,7 @@
 
 - Rubric: 3 modules × 10 pts = 30 pts
 - Due: 2026-09-04 23:59:59 PHT (late penalty prorated daily: 12.5%/7 days, max 62.5%)
-- Last evaluated: 2026-10-15T23:03:31+08:00
+- Last evaluated: 2026-12-14T11:03:32+08:00
 
 ## Summary
 
@@ -28,6 +28,8 @@
 | 02_JS_Fundamentals_Part2_Segundo_Kypler_Lloyd | 7 | 6 | 8 | 21 | 6.58 | 11.75% | 18.53 | late |
 | 02_JS_Fundamentals_Part2_Soliman_Chenzen | 10 | 10 | 10 | 30 | 10.81 | 19.3% | 24.21 | late |
 | 02_JS_Fundamentals_Part2_Tudlong_Cymar | 7 | 6 | 8 | 21 | 29.45 | 52.59% | 9.96 | late |
+| 02_JS_Fundamentals_Part2_Shastine_Degyan | 10 | 10 | 10 | 30 | 0.72 | 1.28% | 29.62 | late |
+| 02_JS_Fundamentals_Part2_Wasigan_Charlyne | 10 | 10 | 10 | 30 | 55.89 | 62.5% | 11.25 | late |
 
 ## Details
 
@@ -210,3 +212,21 @@
 - Submission commit: b674234f (2026-10-04T10:48:50+08:00, author Cymar <cymartudlong@gmail.com>)
 - Late penalty: 29.45 days → 52.59% → final 9.96/30
 - Remarks: base files identical to StarterKit
+
+### 02_JS_Fundamentals_Part2_Shastine_Degyan
+- Harness: m1 3/3, m2 5/5, m3 9/9 checks pass (harness v1.1.0)
+- M1: 10 — all checkpoints full; click-only update, `getAttribute('data-status')` with explicit active/delayed branches, exact labels `Active Routes: X`/`Delayed/Full: Y`
+- M2: 10 — single delegated listener, `closest()` early exit, `Number(dataset.amount)`, clear, `₱XX.XX`
+- M3: 10 — preventDefault, trim, both errors shown on empty submit, exact card structure (`.resident-card`, `h3` "🏛️ Barangay Resident Card", `<strong>Name:</strong>`/`<strong>Zone:</strong>` paragraphs), reset
+- Submission commit: f54b598e (2026-09-05T17:10:54+08:00, author degyan-ux <2025-1-0490.degyan@kcp.ph.edu>)
+- Late penalty: 0.72 days × 12.5%/7 = 1.28% → final 29.62/30
+- Remarks: base files identical to StarterKit; no anomalies
+
+### 02_JS_Fundamentals_Part2_Wasigan_Charlyne
+- Harness: m1 3/3, m2 5/5, m3 9/9 checks pass (harness v1.1.0)
+- M1: 10 — all checkpoints full; click-only update, `dataset.status` counting with explicit delayed branch, exact labels `Active Routes: X`/`Delayed/Full: Y`
+- M2: 10 — single delegated listener, `closest()` early exit, `Number(dataset.amount)` (with `Number.isFinite` guard), clear, `₱XX.XX`
+- M3: 10 — preventDefault, trim, both errors shown on empty submit, exact card structure (DOM-built, XSS-safe), errors cleared, reset
+- Submission commit: 7af16615 (2026-10-30T21:19:12+08:00, author Wasigan Charlyne <cwasigan@gmail.com>)
+- Late penalty: 55.89 days → 62.5% (maximum, reached at 35 days) → final 11.25/30
+- Remarks: base files identical to StarterKit; no anomalies
